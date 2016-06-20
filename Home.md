@@ -12,6 +12,7 @@ Es un framework sencillo que utiliza la arquitectura MVC como base de su aplicac
 * Se configura en 2 minutos y se puede empezar a desarrollar con el
 * No estás interesado en librerías gigantes como PEAR
 * No estás interesado en aprender un framework gigante commo Symfony, Laravel o ZendFramework
+* No necesitas gestionar rutas usando namespaces o requires/includes, el framework lo hace por tí
 
 ## Requisitos
 
