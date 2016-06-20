@@ -15,11 +15,11 @@ Es un framework sencillo que utiliza la arquitectura MVC como base de su aplicac
 
 ## Requisitos
 
-Para colocar el framework en producción se requiere un VPS, Dedicado o Hosting que reúna las siguientes características:
+Para colocar el framework en producción se requiere un VPS, Dedicado o Hosting que cumpla las siguientes características:
 
 * PHP 7
 * APACHE 2
 * MySQL 5
 * Python 2 para utilizar el generador de código (no necesario para el funcionamiento del framework)
 
-Adicionalmente, el motor de plantillas **twig** permite realizar una extensión en C++ para PHP 7, sí se desea realizar esta configuración lo ideal sería consultar el manual oficial de Zend para instalar extensiones de PHP 7 hechas en C++.
+Adicionalmente, el motor de plantillas **twig** permite realizar una extensión en C++ para PHP 7, si se desea realizar esta configuración lo ideal sería consultar el manual oficial de Zend para instalar extensiones de PHP 7 hechas en C++.
