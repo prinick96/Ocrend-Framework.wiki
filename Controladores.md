@@ -183,4 +183,17 @@ El caché radical de Twig, nos compila una única vez la vista y **no la vuelve 
 
 Si tuviésemos información de una base de datos, así se actualice ésta en la base de datos, cuando se entra al controlador y despliega la vista, **no hay cambio alguno**, es tan radical, que así modifiquemos el .twig de la vista y existe este caché radical, **tampoco hay cambios**
 
+### Utilizando el generador de código PHP
+El generador de código PHP del framework, es un sencillo script escrito en Python que se encarga de generar archivos base por nosotros. Vamos a crear un controlador con una vista utilizando el generador.
+
+**se requiere python 2 instalado para que funcione**
+
+Asumiendo que se tiene instalado, vamos a nuestra consola sea Windows/Mac/Linux:
+```
+cd /directorio/en/donde/esta/nuestro/framework/
+python gen.py cv Hola
+```
+
+Luego de esto ya estaría creado y perfectamente configurado un controlador y una vista para ese controlador, así que si accedemos a http://url.com/?view=hola veremos el controlador perfectamente creado, podemos revisar en **./core/controllers/** y veremos un archivo llamado holaController.php con el contenido programado, igual pasará con la vista que fue generada en **./templates/hola/hola.twig**
+
 **Una vez terminado de entender los controladores, recomiendo pasar a ver las vistas y dejar para el final los modelos**
