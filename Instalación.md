@@ -47,5 +47,14 @@ Entrar a __./core/kernel/Firewall.php__
   #Línea 7
     'PUSH_MAIL' => false, //En caso de ataque, aquí se activa el envío de un email de alerta al correo en WEBMASTER_EMAIL
 ```
+
+Adicionalmente **db.sql** contiene una tabla llamada users, la cual contiene un usuario de ejemplo, debemos subirla a nuestra base de datos para poder utilizar el login/registro que viene previamente programado.
+
+
+**email:** test@ocrend.com
+
+**password:** 123456
+
+
 ### Recomendación
 Utilizar Atom, se pude descargar desde www.atom.io, este editor ofrece múltiples plugins entre los cuales sería conveniente tener uno para la sintaxis de Twig.
