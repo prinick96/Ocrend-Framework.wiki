@@ -20,7 +20,7 @@ class Modelo extends Models implements OCREND {
 ```
 Vamos a analizar la estructura de un modelo, en primera parte
 ```php
-class Modelo extends Models implemenets OCREND
+class Modelo extends Models implements OCREND
 ```
 El modelo se llama Modelo, y hereda sus características de **Models**, una clase del **Kernel**, además implementa la interface **OCREND**.
 
