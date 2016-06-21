@@ -182,4 +182,4 @@ python gen.py cv Hola
 
 Luego de esto ya estaría creado y perfectamente configurado un controlador y una vista para ese controlador, así que si accedemos a http://url.com/hola/ veremos el controlador perfectamente creado, podemos revisar en **./core/controllers/** y veremos un archivo llamado holaController.php con el contenido programado, igual pasará con la vista que fue generada en **./templates/hola/hola.twig**
 
-**Una vez terminado de entender los controladores, recomiendo pasar a ver las vistas y dejar para el final los modelos**
+**Una vez terminado de entender los controladores, recomiendo pasar a ver los modelos y dejar para el final las vistas**
