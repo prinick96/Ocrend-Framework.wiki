@@ -238,10 +238,10 @@ $this->id_user = $_SESSION[SESS_APP_ID] ?? 0;
 
 **SESS_APP_ID** es una constante declarada en **config.php** que indica el nombre de la sesión que contendrá el ID de el usuario, cuando un usuario inicia sesión, en **Login.php** se define la variable de sesión **$_SESSION[SESS_APP_ID]** con el ID del usuario que ha iniciado sesión. Cuándo un usuario se registra, el sistema realiza un inicio de sesión automático y también se define en este punto. Cuándo cierra sesión, en el controlador **logout**, se elimina esta variable de sesión.
 
-#### $this->AllFul()
+#### $this->AllFull()
 Este método analiza que todos los datos de un arreglo estén totalmente llenos, como generalmente se recibe información de un formulario por **$_POST** o **$_GET**, éstos son arreglos, si en algún punto queremos que todos los datos recibidos de un formulario $_POST por ejemplo, estén llenos, llamamos a el método y este nos dirá si están o no todos llenos.
 ```php
-if($this->AllFul($_POST)){
+if($this->AllFull($_POST)){
  #... Todos los campos están llenos
 } else {
  #... Al menos uno no está lleno
