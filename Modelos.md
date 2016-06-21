@@ -256,10 +256,38 @@ class ejemploController extends Controllers {
 
   public function __construct() {
     parent::__construct();
-
+    
+    $ej = new Ejemplo;
+    $ej->Foo(); #Suponemos que existe un método llamado Foo en el modelo y lo queremos invocar.
 
     echo $this->template->render('error.twig');
   }
 
 }
 ```
+Es todo lo que necesitamos hacer, no hay necesidad de utilizar **namespaces** ni **require()/include()**, el Framework detecta automáticamente en donde está el modelo y lo incluye por nosotros, sin importar la posición en donde nos encontremos, desde un controlador o desde controlador de api rest. Ya no habrá más problemas con las rutas para nuestro código.
+
+### Crear un modelo con el Generador
+Sí no queremos escribir código para el modelo, ni tomarnos la molestia de manualmente crear el archivo podemos optar por el generador de código.
+
+**Necesita python 2.* para funcionar**
+
+Vamos a la ruta en donde tenemos el framework:
+```
+cd /ruta/en/donde/esta/el/framework
+```
+Ejecutamos el comando
+```
+python gen.py m MiModelo
+```
+
+Y si queremos genera un modelo acorde con un controlador de API REST
+```
+python gen.py ma:get MiModelo
+```
+ó
+```
+python gen.py ma:post MiModelo
+```
+
+Siendo **get** o **post** el método de comunicación por ajax que deseamos utilizar, esto se explica más detalladamente en el uso de la api rest.
