@@ -6,7 +6,7 @@ En Ocrend Framework, los controladores son la forma de crear nuevas "páginas" a
   http://url.com/controlador/
 ```
 
-Si hacemos eso, probablemente caemos en una página de **404** personalizada, sin embargo al colocar **home/** veremos la página principal, vamos a comprender esta llamada a los controladores. Se puede notar que la forma de moverse entre páginas es utilizando URL's Amigables, estas vienen ya configuradas y aceptan por defecto tres parámetros, controller/method/id, los tres últimos los veremos luego.
+Si hacemos eso, probablemente caemos en una página de **404** personalizada, sin embargo al colocar **home/** veremos la página principal, vamos a comprender esta llamada a los controladores. Se puede notar que la forma de moverse entre páginas es utilizando URL's Amigables, éstas vienen ya configuradas y aceptan por defecto tres parámetros, controller/method/id, los dos últimos los veremos luego.
 
 
 Existe un lanzador que se encarga de accionar el controlador que se solicita por la URL a través de un enrutador.
