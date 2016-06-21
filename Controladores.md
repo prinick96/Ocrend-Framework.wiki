@@ -3,40 +3,26 @@
 ### Lanzador, moverse entre páginas
 En Ocrend Framework, los controladores son la forma de crear nuevas "páginas" a las cuales se podrá acceder desde la URL.
 ```
-  http://url.com/?view=controlador
+  http://url.com/controlador/
 ```
 
-Si hacemos eso, probablemente caemos en una página de **404** personalizada, sin embargo al colocar **?view=home** veremos la página principal, vamos a comprender esta llamada a los controladores.
+Si hacemos eso, probablemente caemos en una página de **404** personalizada, sin embargo al colocar **home/** veremos la página principal, vamos a comprender esta llamada a los controladores. Se puede notar que la forma de moverse entre páginas es utilizando URL's Amigables, estas vienen ya configuradas y aceptan por defecto tres parámetros, controller/method/id, los tres últimos los veremos luego.
 
 
-Existe un lanzador que se encarga de accionar el controlador que se solicita por la URL a través de la variable **$_GET['view']**, el archivo **index.php** es el lanzador.
+Existe un lanzador que se encarga de accionar el controlador que se solicita por la URL a través de un enrutador.
 ```php
-if(isset($_GET['view'])) {
-  $Controller = strtolower($_GET['view']) . 'Controller';
-  if(!is_readable('core/controllers/' . $Controller . '.php')) {
-    $Controller = 'errorController';
-  }
-} else {
-  $Controller = 'homeController';
+$Controller = $router->getController();
+
+if(!is_readable('core/controllers/' . $Controller . '.php')) {
+  $Controller = 'errorController';
 }
 
 require('core/controllers/' . $Controller . '.php');
 new $Controller;
 ```
-En el código anterior, se analiza la existencia de la variable **$_GET['view']**, la cual tendrá el nombre del controlador a solicitar. Si este existe, se incluye y se instancia, si no existe instancia errorController, el controlador que se encarga de mostrar un error 404 personalizado.
+En el código anterior, se obtiene el controlador actual desde el método getController() del enrutador, el cual detecta la existencia de palabras alfanuméricas en la URL con la estructura /palabra/ la cual tendrá el nombre del controlador a solicitar. Si este existe, se incluye y se instancia, si no existe instancia errorController, el controlador que se encarga de mostrar un error 404 personalizado.
 
-Al entrar por defecto al sitio web, es decir www.url.com/ no se define **view** por lo que se llama a homeController, el controlador de mostrar la página de inicio.
-
-### URL's Amigables
-Con solo añadir en **.htaccess** y agregar al final lo siguiente:
-```
-RewriteEngine on
-RewriteRule ^(\w+)/?$ index.php?view=$1
-```
-Ya podemos desplazarnos entre páginas de la siguiente manera:
-```
-  http://url.com/controlador/
-```
+Al entrar por defecto al sitio web, es decir www.url.com/, el enrutador automáticamente devuelve "homeController"
 
 ### La clase Controllers
 La clase Controllers está ubicada en el kernel del framework, es decir **./core/kernel/Controllers.php**, al abrir el archivo veremos una documentación detallada acerca de cada elemento en él. Se puede apreciar a simple vista que es una clase abstracta, es decir, que no puede ser instanciada la clase Controllers, ésta existe solo para ser heredada por los controladores de nuestro sitio y distribuir de forma global funciones, propiedades y métodos entre todas las páginas (controladores) que tenga nuestra aplicación.
@@ -68,7 +54,8 @@ $this->template->addGlobal('lng', $_LNG); #Agregamos de forma global a todas las
 Dentro de la plantilla twig, al hacer **{{ lng.hola }}** estaría apareciendo el texto "Hello" o el que deba aparecer según el lenguaje actual.
 
 #### $this->isset_id 
-La propiedad isset_id es un valor booleano que nos permitirá tener control en todo momento sobre la variable **$_GET['id']** que podamos utilizar para diversas situaciones, será true cuando esta variable sea numérica, mayor o igual a 1 y esté definida. La utilidad de la propiedad es para cuando necesitemos por ejemplo, mostrar el perfil de un usuario, el proceso sería algo como **?view=perfil&id=5** donde perfil sería el nombre del controlador e **id** sería la variable que en este caso contendría el id asociado en la base de datos del usuario, nos es útil saber que si alguien está visitando esa página, esté definido el ID, que sea un número y lógicamente mayor o igual a 1
+La propiedad isset_id es un valor booleano que nos permitirá tener control en todo momento sobre la variable **ID** que podamos utilizar para diversas situaciones, será true cuando esta variable sea numérica, mayor o igual a 1 y esté definida en la URL amigable. La utilidad de la propiedad es para cuando necesitemos por ejemplo, mostrar el perfil de un usuario, el proceso sería algo como **perfil/ver/id** donde **perfil** sería el nombre del controlador, **ver** sería el nombre de la acción/método, e **id** sería la variable que en este caso contendría el id asociado en la base de datos del usuario, nos es útil saber que si alguien está visitando esa página, esté definido el ID, que sea un número y lógicamente mayor o igual a 1.
+
 ```php
 if($this->isset_id) {
  /*
@@ -79,19 +66,19 @@ if($this->isset_id) {
 } else {
   Func::redir(); 
   /*
-   Si entra aquí, es porque algún usuario está intentando entrar a ?view=perfil&id=algo
-   ó ?view=perfil&id=-1 ó ?view=perfil, ciertamente este comportamiento no estaría permitido,
+   Si entra aquí, es porque algún usuario está intentando entrar a /perfil/ver/algo
+   ó /perfil/ver/-1 ó /perfil/ver/ ó /perfil/ ciertamente este comportamiento no estaría permitido,
    por lo que redireccionamos al usuario a la página principal con la función redir() 
   */
 }
 ```
 
-#### $this->mode
-La propiedad mode, existe para controlar las sub páginas de un controlador, tomemos como ejemplo la gestión de  usuarios en un panel administrativo.
+#### $this->method
+La propiedad Method, existe para controlar las sub páginas de un controlador, tomemos como ejemplo la gestión de usuarios en un panel administrativo.
 
 Tendríamos que realizar un módulo para agregar un usuario, otro para editar un usuario, otro para eliminar un usuario y otro para listar todos los usuarios, ¿habría necesidad de crear un controlador para cada una? pues no, veamos el ejemplo concreto:
 ```php
-switch ($this->mode) {
+switch ($this->method) {
       case 'add':
         #Se invoca al método del modelo asociado que se encarga de agregar un usuario
         #Se invoca al método SOLO si asumimos que NO usaremos AJAX + API REST
@@ -122,10 +109,10 @@ switch ($this->mode) {
 ```
 Así, podemos movernos entre las sub páginas de la siguiente manera, asumiendo que el controlador es "usuarios":
 ```
- ?view=usuarios&mode=add #entraría en el case 'add'
- ?view=usuarios&mode=edit&id=1 #entraría en el case 'edit' para editar al usuario de id 1
- ?view=usuarios&mode=del&id=1 #entraría en el case 'del' para eliminar al usuario de id 1
- ?view=usuarios #al no estar definido 'mode', se va al default
+ /usuarios/add #entraría en el case 'add'
+ /usuarios/edit/1  #entraría en el case 'edit' para editar al usuario de id 1
+ /usuarios/del/1  #entraría en el case 'del' para eliminar al usuario de id 1
+ /usuarios #al no estar definido 'method', se va al default
 ```
 
 ### Creando un Controlador
@@ -142,12 +129,11 @@ class micontroladorController extends Controllers {
 
 }
 ```
-**micontrolador**Controller, lo marcado en negrillas sería el nombre que deberíamos pasar por la variable ?view= para acceder a éste, por ejemplo al entrar en http://url.com/?view=micontrolador accederíamos a nuestro primer controlador. Sin embargo, nos toparíamos seguramente con un error en pantalla arrojado por Twig, indicando que no consigue la vista que queremos compilar.
-
+**micontrolador**Controller, lo marcado en negrillas sería el nombre que deberíamos pasar por la URL para acceder a éste, por ejemplo al entrar en http://url.com/micontrolador/ accederíamos a nuestro primer controlador. Sin embargo, nos toparíamos seguramente con un error en pantalla arrojado por Twig, indicando que no consigue la vista que queremos compilar.
 
 ¡Entonces hay que crear una vista!, las vistas se crean en **./templates/**, así que crearemos la carpeta **micontrolador/** dentro de **./templates/**, y dentro de **./templates/micontrolador/** debemos crear el archivo de la vista **micontrolador.twig**, ahora colocamos el texto que queramos en el, por ejemplo:
 ```twig
- {{ get.view }}
+ {{ controller }}
 ```
 
 Y ya tendríamos listo nuestro primer controlador más básico.
@@ -194,6 +180,6 @@ cd /directorio/en/donde/esta/nuestro/framework/
 python gen.py cv Hola
 ```
 
-Luego de esto ya estaría creado y perfectamente configurado un controlador y una vista para ese controlador, así que si accedemos a http://url.com/?view=hola veremos el controlador perfectamente creado, podemos revisar en **./core/controllers/** y veremos un archivo llamado holaController.php con el contenido programado, igual pasará con la vista que fue generada en **./templates/hola/hola.twig**
+Luego de esto ya estaría creado y perfectamente configurado un controlador y una vista para ese controlador, así que si accedemos a http://url.com/hola/ veremos el controlador perfectamente creado, podemos revisar en **./core/controllers/** y veremos un archivo llamado holaController.php con el contenido programado, igual pasará con la vista que fue generada en **./templates/hola/hola.twig**
 
 **Una vez terminado de entender los controladores, recomiendo pasar a ver las vistas y dejar para el final los modelos**
