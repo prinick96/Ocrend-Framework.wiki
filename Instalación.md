@@ -54,8 +54,7 @@ Entrar a __./core/kernel/Firewall.php__
 Adicionalmente **db.sql** contiene una tabla llamada users, la cual contiene un usuario de ejemplo, debemos subirla a nuestra base de datos para poder utilizar el login/registro que viene previamente programado.
 
 
-**email:** test@ocrend.com
-
+**usuario:** test
 **password:** 123456
 
 
