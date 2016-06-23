@@ -150,9 +150,7 @@ Sabemos que en los primeros paréntesis, van los nombres de los campos en la tab
 'user' => $_POST['user'],
 ```
 
-El método insert() devuelve **true** cuando la inserción fue realizada correctamente, y false cuando no hubo algún problema.
-
-Si luego de una inserción llamamos a la propiedad **$this->db->insert_id** esta nos devolverá la ID del elemento que acabamos de insertar.
+Si luego de una inserción llamamos a la propiedad **$this->db->lastInsertId();** esta nos devolverá la ID del elemento que acabamos de insertar.
 
 ##### $this->db->update()
 
@@ -174,8 +172,6 @@ El **tercer parámetro** es la condición que indica quienes se van a actualizar
 
 El **cuarto parámetro** es opcional, por defecto es un LIMIT 1, así que si no pasamos nada, por defecto los cambios solo van a surgir efectos en un único campo, si queremos que sean dos, pues pasamos LIMIT 2,si no queremos limitar, pasamos un string vacío ''
 
-El método update devuelve **true** si todo fue realizado con éxito, **false** si algo ocurrió.
-
 ##### $this->db->delete()
 Este método elimina un campo de una tabla en la base de datos, trabaja con tres parámetros y uno de ellos es opcional. 
 ```php
@@ -187,30 +183,15 @@ Ese código elimina a **un solo** usuario, que cumpla con **id='$this->id_user'*
 $this->db->delete('users',"id='$this->id_user'",'');
 ``` 
 
-El método delete() devuelve **true** si todo fue realizado con éxito y **false** si algo ocurrió.
-
 ##### Otros métodos
 Realiza una query:
 ```php
 $sql = $this->db->query("SENTENCIA SQL")
 ``` 
 A partir de este punto, para seguir los ejemplos, vamos a asumir que $sql tiene exactamente lo que está escrito arriba. 
-
-Libera el buffer una query (sólo SELECTS);
-```php
-$this->db->liberar($sql);
-``` 
 Devuelve la cantidad de resultados obtenidos de un SELECT
 ```php
 $this->db->rows($sql);
-``` 
-Devuelve un arreglo asociativo/numérico como resultado de un SELECT
-```php
-$this->db->recorrer($sql);
-``` 
-Devuelve un arreglo estrictamente numérico como resultado de un SELECT
-```php
-$this->db->assoc($sql);
 ``` 
 Filtra de forma inteligente, un valor, si es un entero devuelve un **integer**, si es un flotante devuelve un **float**, y si es un string devuelve un **string** sanado.
 ```php
