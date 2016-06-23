@@ -1,4 +1,4 @@
-## Documentación en orden
+## Documentación
 
 1. [Introducción](https://github.com/prinick96/Ocrend-Framework/wiki)
 2. [Instalación y Configuración](https://github.com/prinick96/Ocrend-Framework/wiki/Instalaci%C3%B3n)
