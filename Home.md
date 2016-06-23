@@ -32,5 +32,3 @@ Para colocar el framework en producción se requiere un VPS, Dedicado o Hosting 
 * APACHE 2
 * MySQL 5
 * Python 2 para utilizar el generador de código (no necesario para el funcionamiento del framework)
-
-Adicionalmente, el motor de plantillas **twig** permite realizar una extensión en C++ para PHP 7, si se desea realizar esta configuración lo ideal sería consultar el manual oficial de Zend para instalar extensiones de PHP 7 hechas en C++.
