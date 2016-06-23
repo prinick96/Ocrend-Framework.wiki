@@ -30,28 +30,26 @@ La clase Controllers está ubicada en el kernel del framework, es decir **./core
 A continuación se explica en detalle cada propiedad de la clase Controllers
 
 #### $this->template
-La propiedad template, es el encargado de dar acceso, configurar e invocar las vistas en todos los controladores  de la aplicación. Es una instancia de **Twig_Environment**, el sistema maneja el sistema de plantillas **twig** pero eso es tema para otro punto en la documentación.
+La propiedad template, es el encargado de dar acceso, configurar e invocar las vistas en todos los controladores  de la aplicación. Es una instancia de el motor de templates ***Plates PHP**.
 ```php
 #'templates' es el directorio por defecto en el que se tendrán las vistas de todo el sistema
-$this->template = new Twig_Environment(new Twig_Loader_Filesystem('templates'), array(
-      'cache' => 'templates/.compiler', #Directorio donde se compila la vista
+$this->template = new League\Plates\Engine('templates','phtml');
+$this->loadFunctions();
 ```
 
-#### $this->template->addGlobal('var',$b)
-Este método de la propiedad template, hace que **twig** registre de forma global la variable 'var' con el contenido $b en todas las vistas de la aplicación. 
+#### $this->template->loadFunctions()
+Este método es utilizado para cargar funciones predefinidas por nosotros en el código, a la vista generada por Plates. 
 
-Por ejemplo está la linea **$this->template->addGlobal('session', $_SESSION);**, esto lo que hace es que en cualquier vista con hacer algo como **{{ session.hola }}** estaríamos desplegando en la vista $_SESSION['hola'], es decir estamos pasando todo el arreglo $_SESSION, de forma global a todas las vistas. 
-
-Veamos otra aplicación útil, vamos a suponer que tenemos un sistema multilenguaje y queremos que desde nuestras vistas podamos acceder a los strings de lenguajes, los cuales tenemos en un archivo es.php y tiene la forma
+Se puede ver como ejemplo:
 ```php
-$_LNG['hola'] = 'Hello';
+$this->template->registerFunction('url_amigable', function ($var) {
+    return Func::url_amigable($var);
+});
 ```
-Es decir, cada string está almacenado en un arreglo $_LNG, de tal forma que en donde hagamos $_LNG['hola'] según el lenguaje cargado en el momento por algún mecanismo programado por nosotros, saldrá la traducción correspondiente. Como nos interesa tener esto en las vistas, lo pasamos de forma global a todas agregando:
-```php
-global $_LNG; #Para acceder a esta variable externa dentro de __construct() en Controllers
-$this->template->addGlobal('lng', $_LNG); #Agregamos de forma global a todas las plantillas
+Esto permitiría hacer en cualquier vista de la aplicación:
+```phtml
+ <b>Hola <?= $this->url_amigable('texto a convertir en url amigable') ?> </b>
 ```
-Dentro de la plantilla twig, al hacer **{{ lng.hola }}** estaría apareciendo el texto "Hello" o el que deba aparecer según el lenguaje actual.
 
 #### $this->isset_id 
 La propiedad isset_id es un valor booleano que nos permitirá tener control en todo momento sobre la variable **ID** que podamos utilizar para diversas situaciones, será true cuando esta variable sea numérica, mayor o igual a 1 y esté definida en la URL amigable. La utilidad de la propiedad es para cuando necesitemos por ejemplo, mostrar el perfil de un usuario, el proceso sería algo como **perfil/ver/id** donde **perfil** sería el nombre del controlador, **ver** sería el nombre de la acción/método, e **id** sería la variable que en este caso contendría el id asociado en la base de datos del usuario, nos es útil saber que si alguien está visitando esa página, esté definido el ID, que sea un número y lógicamente mayor o igual a 1.
@@ -124,7 +122,7 @@ class micontroladorController extends Controllers {
 
   public function __construct() {
     parent::__construct();
-    echo $this->template->render('micontrolador/micontrolador.twig');
+    echo $this->template->render('micontrolador/micontrolador');
   }
 
 }
@@ -132,8 +130,8 @@ class micontroladorController extends Controllers {
 **micontrolador**Controller, lo marcado en negrillas sería el nombre que deberíamos pasar por la URL para acceder a éste, por ejemplo al entrar en http://url.com/micontrolador/ accederíamos a nuestro primer controlador. Sin embargo, nos toparíamos seguramente con un error en pantalla arrojado por Twig, indicando que no consigue la vista que queremos compilar.
 
 ¡Entonces hay que crear una vista!, las vistas se crean en **./templates/**, así que crearemos la carpeta **micontrolador/** dentro de **./templates/**, y dentro de **./templates/micontrolador/** debemos crear el archivo de la vista **micontrolador.twig**, ahora colocamos el texto que queramos en el, por ejemplo:
-```twig
- {{ controller }}
+```phtml
+ Hola este es mi controlador y la fecha de hoy es <?= date('d/m-Y',time()) ?>
 ```
 
 Y ya tendríamos listo nuestro primer controlador más básico.
@@ -141,7 +139,7 @@ Y ya tendríamos listo nuestro primer controlador más básico.
 #### parent::__construct();
 La llamada del constructor a la clase padre, es decir a __construct() es obligatoria, puesto que si no hacemos esto no tendríamos acceso a ningún método o propiedad escrito en la clase Controllers.
 
-Este constructor (el de la clase padre **Controllers**) acepta dos parámetros opcionales **booleanos**.
+Este constructor (el de la clase padre **Controllers**) acepta un único parámetro opcional **booleano**.
 
 
 Si quisiéramos que nuestro nuevo controlador **micontrolador** fuese una página exclusiva para usuarios registrados y que estén logeados al momento de entrar en el controlador, bastaría con pasar el parámetro true al constructor de la clase padre, es decir
@@ -149,25 +147,6 @@ Si quisiéramos que nuestro nuevo controlador **micontrolador** fuese una págin
 parent::__construct(true);
 ```
 Así automáticamente, cuando un usuario acceda a la página y no esté logeado, será redireccionado al home.
-
-
-Además, como el controlador es quien renderiza la vista, **twig** nos ofrece una funcionalidad de caché bastante radical, esta se activa pasando **true** al segundo parámetro del constructor de la clase Controllers.
-```php
-/*
-Esto configuraría a nuestro controlador actual para que sólo entren usuarios logeados y además,
-se active el caché radical de twig.
-*/
-parent::__construct(true,true);
-/*
-Esto configuraría a nuestro controlador actual para que entren usuarios logeados o no logeados y además,
-se active el caché radical de twig.
-*/
-parent::__construct(false,true);
-```
-
-El caché radical de Twig, nos compila una única vez la vista y **no la vuelve a actualizar más nunca**, es decir si tenemos que mostrar una vista con información totalmente estática, sería interesante activar el caché radical para que cada usuario que entre a esa página en el servidor, no consuma recursos cargando la información de nuevo si no que directamente omite cualquier nueva información y muestra la que esté en caché.
-
-Si tuviésemos información de una base de datos, así se actualice ésta en la base de datos, cuando se entra al controlador y despliega la vista, **no hay cambio alguno**, es tan radical, que así modifiquemos el .twig de la vista y existe este caché radical, **tampoco hay cambios**
 
 ### Utilizando el generador de código PHP
 El generador de código PHP del framework, es un sencillo script escrito en Python que se encarga de generar archivos base por nosotros. Vamos a crear un controlador con una vista utilizando el generador.
@@ -180,6 +159,6 @@ cd /directorio/en/donde/esta/nuestro/framework/
 python gen.py cv Hola
 ```
 
-Luego de esto ya estaría creado y perfectamente configurado un controlador y una vista para ese controlador, así que si accedemos a http://url.com/hola/ veremos el controlador perfectamente creado, podemos revisar en **./core/controllers/** y veremos un archivo llamado holaController.php con el contenido programado, igual pasará con la vista que fue generada en **./templates/hola/hola.twig**
+Luego de esto ya estaría creado y perfectamente configurado un controlador y una vista para ese controlador, así que si accedemos a http://url.com/hola/ veremos el controlador perfectamente creado, podemos revisar en **./core/controllers/** y veremos un archivo llamado holaController.php con el contenido programado, igual pasará con la vista que fue generada en **./templates/hola/hola.phtml**
 
 **Una vez terminado de entender los controladores, recomiendo pasar a ver los modelos y dejar para el final las vistas**
