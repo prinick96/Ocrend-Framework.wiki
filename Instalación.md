@@ -5,7 +5,7 @@
 ```
 ### Configuración
 
-En caso de estar en LINUX y obtener problemas con persmisos de escritura en Twig o en el Firewall, poner en la consola lo siguiente:
+En caso de estar en LINUX y obtener problemas con persmisos de escritura en el Firewall, poner en la consola lo siguiente:
 ```
   ~$ sudo chmod -R 777 /ruta/en/donde/esta/el/framework
 ```
