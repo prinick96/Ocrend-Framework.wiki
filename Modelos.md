@@ -39,13 +39,23 @@ public function __destruct() {
 La clase Models es una clase abstracta, es la padre de todos los Modelos y la que distribuye información que queramos compartir de forma global con todos los modelos de nuestra aplicación. Esta clase no puede ser instanciada.
 
 #### parent::__construct();
-Recibe un parámetro opcional, el nombre de la base de datos a la cual se quiere conectar desde el Modelo, por ejemplo:
+Recibe dos parámetros opcionales.
+
+El **primer parámetro** es el nombre de la base de datos a la cual se quiere conectar desde el Modelo, por ejemplo:
 ```php
 public function __construct() {
   parent::__construct('mibasededatos');
 #...
 ```
-Si no se pasa este parámetro, por defecto se estará conectando a lo que esté definido en **DB_NAME** en **config.php**
+Si no se pasa este parámetro, por defecto se estará conectando a lo que esté definido en **DATABASE['name']** en **config.php**
+
+El **segundo parámetro** es el tipo de base de datos a la cual queremos conectar, **MySQL**, **Oracle**, **PostgreSQL**, **MS SQL**, **SQLite**, **CUBRID**, **Interbase/Firebid** ó **ODBC**.
+```php
+public function __construct() {
+  parent::__construct('mibasededatos_en_postgresql','pgsql');
+#...
+```
+Si no se pasa este parámetro, por defecto se estará utilizando el motor **mysql** definido en **DATABASE['motor']** en **config.php**
 
 #### $this->db
 Es la propiedad que se encarga de manejar todo lo referente a la base de datos, es la instancia de la clase Conexión.
