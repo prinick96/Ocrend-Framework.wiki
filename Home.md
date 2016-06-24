@@ -14,7 +14,7 @@ Es un framework sencillo que utiliza la arquitectura MVC como base de su aplicac
 * No estás interesado en aprender un framework gigante commo Symfony, Laravel o ZendFramework
 * No necesitas gestionar rutas usando namespaces o requires/includes, el framework lo hace por tí
 * Incluye Slim framework 3 en sus dependencias, para manejo de API REST correctamente configurado
-* Soporte de múltiples bases de datos con distintos motores **simultáneas** usando PDO
+* Soporte de múltiples bases de datos con distintos motores usando PDO
   * MySQL 5.1+ 
   * Oracle 
   * PostgreSQL
