@@ -11,7 +11,7 @@ Es un framework sencillo escrito en **PHP 7** que utiliza la arquitectura **MVC*
 * Fomenta la creación de código limpio, comentado, bien estructurado y eficiente
 * Se configura en 2 minutos y se puede empezar a desarrollar con el
 * No estás interesado en librerías gigantes como PEAR
-* No estás interesado en aprender un framework gigante commo Symfony, Laravel o ZendFramework
+* No estás interesado en aprender un framework gigante como Symfony, Laravel o ZendFramework
 * No necesitas gestionar rutas usando namespaces o requires/includes, el framework lo hace por tí
 * Incluye Slim framework 3 en sus dependencias, para manejo de API REST correctamente configurado
 * Soporte de múltiples bases de datos con distintos motores usando PDO
