@@ -1,7 +1,7 @@
 ## Introducción
 ### ¿Qué es Ocrend Framework?
 
-Es un framework sencillo que utiliza la arquitectura MVC como base de su aplicación en el desarrollo web, adicionalmente pretende acelerar el proceso de desarrollo con unas cuantas herramientas. La forma de programar con Ocrend Framework es muy fácil de aprender, en cuestión de 10 minutos ya se comprende el concepto y la intención de la arquitectura forzada por el framework, inclusive para aquellos que jamás han programado utilizando MVC.
+Es un framework sencillo escrito en **PHP 7** que utiliza la arquitectura **MVC** como base de su aplicación en el desarrollo web, adicionalmente pretende acelerar el proceso de desarrollo con unas cuantas herramientas. La forma de programar con Ocrend Framework es muy fácil de aprender, en cuestión de 10 minutos ya se comprende el concepto y la intención de la arquitectura forzada por el framework, inclusive para aquellos que jamás han programado utilizando MVC.
 
 ### ¿Por qué utilizarlo?
 
