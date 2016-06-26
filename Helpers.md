@@ -56,6 +56,7 @@ Cómo hacemos para saber qué número secuencial está asociado al índice **'qu
 
 
 El **primer parámetro** es el nombre del índice a averiguar.
+
 El **segundo parámetro** es el arreglo.
 
 ```php
@@ -220,9 +221,82 @@ Files::rm_dir('directorio/a/borrar/');
 
 ### Strings
 
+Helper con funciones auxiliares para tratamiento de cadenas de texto.
+
+#### amigable_time()
+
+#### hash()
+
+#### chash
+
+#### date_difference()
+
+#### calculate_age()
+
+#### days_of_month()
+
+#### is_email()
+
+#### remove_spaces()
+
+#### alphanumeric()
+
+#### only_letters()
+
+#### letters_and_numbers()
+
+#### url_amigable()
+
+#### bbcode()
+
 ### Cómo añadir una función a un helper
 
+Simplemente vamos al Helper, que están todos ubicados en **./core/kernel/helpers/** abrimos el archivo y creamos la función:
+```php
+/**
+  * ¿Qué hace?
+  * 
+  * @param tipo_de_dato $nombre_de_parametro: ¿para qué se pasa este parámetro?
+  *
+  * @return tipo_de_dato ¿qué es ese dato que retorna? (si no retorna nada basta poner void)
+*/
+#( si no devuelve nada, o más de un tipo de dato no colocar nada en 'tipo_dato_devuelto' )
+final public static function mi_funcion(tipo_de_dato $parametro) : tipo_dato_devuelto { 
+  #... todo el código
+}
+```
+
+Ahora para utilizar la función, cuando cargamos el helper en donde creamos la función, solo hacemos:
+```php
+ElHelper::mi_funcion();
+```
+
 ### Cómo crear mi propio helper
+
+Es importante no salirse del contexto, los helpers son bibliotecas de funciones con una categoría, si creamos un helper llamado XML por ejemplo, eso nos da a entender que lo único que contendrá ese helper, es funciones encargadas de algún manejo relacionado con XML.
+
+Para crear un helper, nos vamos **./core/kernel/helpers/** y colocamos el nombre del archivo igual al nombre del helper, **es importante que la primera letra esté en mayúsculas**.
+
+Por ejemplo creamos **./core/kernel/helpers/MiHelper.php** 
+```php
+# Seguridad
+defined('INDEX_DIR') OR exit('Ocrend software says .i.');
+
+//------------------------------------------------
+
+final class MiHelper {
+
+  #... todas las funciones aquí
+
+}
+```
+Para crear funciones, debemos ver el punto de arriba.
+
+
+Ahora para utilizar nuestro helper, solo hay que cargarlo cuando lo necesitemos.
+```php
+Helper::load('mihelper');
+```
 
 ### Cómo dar disponibilidad a un helper en una vista
 
