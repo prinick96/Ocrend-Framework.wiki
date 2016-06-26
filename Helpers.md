@@ -33,11 +33,14 @@ Helper::load('files');
 Se puede apreciar que, para cargar el Helper solo hay que escribir en minúsculas preferiblemente, el nombre del archivo del helper ubicado en **./core/kernel/helpers/** que posee el mismo nombre que la clase misma.
 
 
+Los helpers se pueden usa en cualquier punto del programa.
+
+
 Pasemos a documentar los helpers existentes hasta ahora.
 
 ### Arrays
 
-Helper encargado de manejo de arreglos.
+Helper con funciones auxiliares para tratamiento de arreglos.
 
 #### get_key_by_index()
 
@@ -152,6 +155,68 @@ $e === ('uno' xor 'dos' xor 'tres' xor 'cuatro' xor 'cinco' xor 6 xor 7 xor 'bla
 ```
 
 ### Files
+
+Helper con funciones auxiliares para tratamiento de archivos.
+
+#### read_file()
+
+Lee un archivo y devuelve un string con el contenido del mismo, éste detecta los saltos de línea, pero si tratamos de imprimir con echo evidentemente no saldrán puesto que son caracteres de escape '\n', si luego plasmamos su contenido en otro archivo se colocarán correctamente los saltos de línea. Recibe un único parámetro, la ruta del archivo.
+```php
+# No necesariamente debe ser .txt, puede ser CUALQUIER formato de archivo
+$contenido = Files::read_file('ruta/archivo.txt');
+```
+
+#### write_file()
+
+Escribe sobre un archivo, sobrescribiendo todo su contenido si este existe y empezando a escribir desde cero, si el archivo no existe lo crea. Recibe un solo parámetro y es la ruta del archivo a escribir.
+```php
+# No necesariamente debe ser .txt, puede ser CUALQUIER formato de archivo
+$bytes_escritos = Files::write_file('ruta/archivo.txt');
+```
+Luego de escribir un archivo, podemos saber cuánta información en **bytes** es lo que ha sido escrito en ese archivo, ésta función devuelve un entero con dicha información siempre.
+
+#### get_file_ext()
+
+Obtiene la extensión de un archivo, sin importar cual sea esta. Si el archivo no tiene extensión, devuelve un string vacío. Recibe un único parámetro, el nombre del archivo o la ruta del mismo incluyendo al archivo.
+```php
+$extension = Files::write_file('ruta/archivo.pdf');
+# Entonces
+$extension === 'pdf'
+
+# O simplemente pasando el nombre del archivo sin la ruta.
+$extension = Files::write_file('archivo.doc');
+# Entonces
+$extension === 'doc'
+```
+
+#### is_image()
+
+Devuelve **true** si un archivo es una imagen y **false** si no lo es, solo recibe un parámetro y es el nombre/ruta de la imagen, la función considera como imagen sólo a los formatos ** jpg - png - gif - jpeg**
+```php
+$resultado = Files::is_image('imagen.jpg');
+# Entonces
+$resultado === true
+
+# Si queremos podemos utilizarlo en un formulario
+$resultado = Files::is_image($_FILES['archivo']['name']);
+# Si es imagen lo que se está cargando por el formulario devuelve true, si no, false
+$resultado === true xor false 
+```
+
+#### get_files_in_dir()
+
+Obtiene todos los archivos existentes en un directorio en un arreglo secuencial. Recibe como único parámetro la ruta del directorio.
+```php
+$arreglo = Files::get_files_in_dir('views/');
+```
+Si no hay archivos o el directorio no existe, devuelve un arreglo vacío.
+
+#### rm_dir()
+
+Borra de forma recursiva un directorio completo incluyendo todos los archivos existentes en el sin piedad. Lanza un **\RuntimeException** si por alguna razón no se puede borrar el directorio o un archivo dentro del directorio.
+```php
+Files::rm_dir('directorio/a/borrar/');
+```
 
 ### Strings
 
