@@ -260,4 +260,41 @@ Guardamos **Router.php** y para utilizar nuestra regla simplemente debemos crear
 $this->setRoute('/miruta','nombre_de_mi_regla');
 ```
 
+### Definir rutas globales
+
+Ya que las rutas creadas en un Controlador, sólo funcionan en ese controlador, ¿qué pasa si tenemos la necesidad de que una ruta sea **global para absolutamente todos los controladores de nuestra aplicación** y que sólo tengamos que hacer esta configuración **una vez**?
+
+Es sencillo, modificando el **Kernel**, esta vez nos vamos a **./core/kernel/Controllers.php**:
+```php
+# Buscar 
+protected $route;
+# Añadir debajo
+protected $mi_nueva_ruta;
+```
+Ahora creamos la ruta:
+```php
+# Buscamos dentro del constructor
+$this->route = $router;
+# Añadimos debajo
+$this->route->setRoute('/mi_nueva_ruta','mi_regla');
+$this->mi_nueva_ruta = $this->route->getRoute('/mi_nueva_ruta');
+```
+
+Y listo, ahora desde cualquier controlador podemos acceder al valor de esa ruta, si somos creativos podemos sacarle mucho provecho a la estructura de programación que nos ofrece Ocrend Framework.
+```php
+class micontroladorController extends Controllers {
+
+  public function __construct() {
+    parent::__construct();
+    
+    # Puedo llamar a 
+    $this->mi_nueva_ruta
+    # Y obtendré su valor, que sabemos dependerá de la regla elegida.
+ 
+    echo $this->template->render('mivista/mivista');
+  }
+
+}
+```
+
 [Capítulo Anterior](hhttps://github.com/prinick96/Ocrend-Framework/wiki/Controladores) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Helpers)
