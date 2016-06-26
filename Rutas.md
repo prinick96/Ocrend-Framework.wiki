@@ -60,7 +60,7 @@ Helper::load('nombre_del_helper');
 NombreDelHelper::funcion_en_el_helper();
 ```
 
-Entendiendo esto, usaremos el helper **Strings**:
+Entendiendo esto, usaremos el helper [Strings](https://github.com/prinick96/Ocrend-Framework/wiki/Helpers#strings):
 
 Limitando a caracteres alfanuméricos el método o la id:
 ```php
