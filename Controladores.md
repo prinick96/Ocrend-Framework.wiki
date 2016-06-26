@@ -175,4 +175,4 @@ python gen.py cv Hola
 
 Luego de esto ya estaría creado y perfectamente configurado un controlador y una vista para ese controlador, así que si accedemos a http://url.com/hola/ veremos el controlador perfectamente creado, podemos revisar en **./core/controllers/** y veremos un archivo llamado holaController.php con el contenido programado, igual pasará con la vista que fue generada en **./templates/hola/hola.phtml**
 
-[Capítulo Anterior](https://github.com/prinick96/Ocrend-Framework/wiki/Instalaci%C3%B3n) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Modelos)
+[Capítulo Anterior](https://github.com/prinick96/Ocrend-Framework/wiki/Instalaci%C3%B3n) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Rutas)
