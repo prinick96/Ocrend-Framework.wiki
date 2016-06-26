@@ -142,3 +142,6 @@ Para __más información acerca de los comandos__ escribir:
 ## Documentación
 
 [Github Wiki](https://github.com/prinick96/Ocrend-Framework/wiki)
+
+
+[Capítulo Anterior](https://github.com/prinick96/Ocrend-Framework/wiki) [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Controladores)
