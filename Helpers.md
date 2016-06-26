@@ -419,6 +419,7 @@ Para crear funciones, debemos ver el punto de arriba.
 Ahora para utilizar nuestro helper, solo hay que cargarlo cuando lo necesitemos.
 ```php
 Helper::load('mihelper');
+MiHelper::funcion_en_el();
 ```
 
 [Capítulo Anterior](https://github.com/prinick96/Ocrend-Framework/wiki/Rutas) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Modelos)
