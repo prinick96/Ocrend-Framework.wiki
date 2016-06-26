@@ -227,3 +227,37 @@ $miruta === null # Porque la hemos definido con la regla 'int', que solo permite
 Con esto se entiende que, cuando en la URL entre algún valor que no cumpla con la regla que hemos definido, obtendremos **null**, de esta manera podemos nosotros tener el control de qué hacer cuándo no esté entrando un parámetro que respete la regla.
 
 ### Cómo definir reglas de restricción personalizadas
+
+¿Qué sucede si las 5 reglas básicas se nos quedan cortas? pues vamos a aprender a meterle mano al **Kernel** por primera vez, es muy sencillo crear una nueva regla. 
+
+**Vamos a crear una regla que filtre un dato entero, y que éste sólo pueda ser 1 o 0.**
+
+Abrir **./core/kernel/Router.php** y buscar el método **setRoute**, la línea:
+```php
+if(!in_array($type,['letters','int','float','none'])) {
+``` 
+Modificar por:
+```php
+if(!in_array($type,['letters','int','float','none','nombre_de_mi_regla'])) {
+``` 
+
+Ahora vamos a añadir su funcionalidad, en el mismo archivo buscamos el método **getRoute** y buscaremos la estructura **switch**, justo arriba del default, añadiremos un nuevo **case**:
+```php
+case 'nombre_de_mi_regla':
+   return (is_numeric($this->url[$index]) and ($this->url[$index] == 0 or $this->url[$index] == 1)) ? intval($this->url[$index]) : null; # Podemos cambiar 'null' por lo que deseemos que devuelva cuando no se cumpla la regla.
+break;
+``` 
+O también podemos hacerlo así, que es más óptimo y elegante:
+```php
+case 'nombre_de_mi_regla':
+   # Básicamente estamos diciendo que si el contenido de la ruta está en el arreglo, es 0 o 1, por tanto lo devolvemos.
+   return in_array($this->url[$index],[0,1]) ? intval($this->url[$index]) : null;
+break;
+``` 
+
+Guardamos **Router.php** y para utilizar nuestra regla simplemente debemos crear la ruta así:
+```php
+$this->setRoute('/miruta','nombre_de_mi_regla');
+```
+
+[Capítulo Anterior](hhttps://github.com/prinick96/Ocrend-Framework/wiki/Controladores) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Helpers)
