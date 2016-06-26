@@ -297,4 +297,4 @@ class micontroladorController extends Controllers {
 }
 ```
 
-[Capítulo Anterior](hhttps://github.com/prinick96/Ocrend-Framework/wiki/Controladores) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Helpers)
+[Capítulo Anterior](https://github.com/prinick96/Ocrend-Framework/wiki/Controladores) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Helpers)
