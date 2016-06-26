@@ -12,4 +12,4 @@
 7. [Firewall](https://github.com/prinick96/Ocrend-Framework/wiki/Firewall)
 8. [Debug](https://github.com/prinick96/Ocrend-Framework/wiki/Debug)
 9. [Vistas](https://github.com/prinick96/Ocrend-Framework/wiki/Vistas)
-10. [API REST](https://github.com/prinick96/Ocrend-Framework/wiki/Api)
+10. [Api REST](https://github.com/prinick96/Ocrend-Framework/wiki/Api)
