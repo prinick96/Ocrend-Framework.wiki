@@ -30,7 +30,7 @@ La clase Controllers está ubicada en el kernel del framework, es decir **./core
 A continuación se explica en detalle cada propiedad de la clase Controllers
 
 #### $this->template
-La propiedad template, es el encargado de dar acceso, configurar e invocar las vistas en todos los controladores  de la aplicación. Es una instancia de el motor de templates ***Plates PHP**.
+La propiedad template, es el encargado de dar acceso, configurar e invocar las vistas en todos los controladores  de la aplicación. Es una instancia de el motor de templates **Plates PHP**.
 ```php
 #'templates' es el directorio por defecto en el que se tendrán las vistas de todo el sistema
 $this->template = new League\Plates\Engine('templates','phtml');
@@ -40,10 +40,12 @@ $this->loadFunctions();
 #### $this->template->loadFunctions()
 Este método es utilizado para cargar funciones predefinidas por nosotros en el código, a la vista generada por Plates. 
 
-Se puede ver como ejemplo:
+Se puede ver como ejemplo, por defecto la carga de url_amigable que proviene del [Helper](https://github.com/prinick96/Ocrend-Framework/wiki/Helpers) Strings:
 ```php
+Helper::load('strings');
+
 $this->template->registerFunction('url_amigable', function ($var) {
-    return Func::url_amigable($var);
+    return Strings::url_amigable($var);
 });
 ```
 Esto permitiría hacer en cualquier vista de la aplicación:
@@ -139,14 +141,26 @@ Y ya tendríamos listo nuestro primer controlador más básico.
 #### parent::__construct();
 La llamada del constructor a la clase padre, es decir a __construct() es obligatoria, puesto que si no hacemos esto no tendríamos acceso a ningún método o propiedad escrito en la clase Controllers.
 
-Este constructor (el de la clase padre **Controllers**) acepta un único parámetro opcional **booleano**.
+Este constructor (el de la clase padre **Controllers**) acepta dos parámetros opcionales **booleanos**.
 
-
-Si quisiéramos que nuestro nuevo controlador **micontrolador** fuese una página exclusiva para usuarios registrados y que estén logeados al momento de entrar en el controlador, bastaría con pasar el parámetro true al constructor de la clase padre, es decir
+El **primer parámetro** es útil si quisiéramos que nuestro nuevo controlador **micontrolador** fuese una página exclusiva para usuarios registrados y que estén logeados al momento de entrar en el controlador, bastaría con pasar el parámetro true al constructor de la clase padre, es decir
 ```php
 parent::__construct(true);
 ```
-Así automáticamente, cuando un usuario acceda a la página y no esté logeado, será redireccionado al home.
+Así automáticamente, cuando un usuario acceda a la página y no esté logeado, será redireccionado al home, este parámetro por defecto es **false**
+
+El **segundo parámetro** es útil si quisiéramos que nuestro nuevo controlador **micontrolador** fuese una página exclusiva para usuarios **NO** logeados al momento de entrar en el controlador, bastaría con pasar el parámetro true al constructor de la clase padre, es decir
+```php
+# Colocamos false al primer parámetro, para que no se genere un error lógico
+parent::__construct(false,true);
+```
+Un ejemplo claro de esto, es en el controlador **lostpassController**, dicho controlador sólo puede ser visto desde fuera de una cuenta, si iniciamos sesión e intentamos acceder al controlador, no podremos entrar, nos redireccionará al home. Sin embargo, si intentamos entrar al controlador sin una sesión iniciada, podemos ver perfectamente el controlador.
+
+Recordar que por la lógica escrita en el controlador **lostpass**, una URL válida de acceso a este sería
+```
+http://url.com/lostpass/cambiar/1466721099
+``` 
+Si no se accede con esa estructura, nos redireccionará al index esté o no la sesión iniciada.
 
 ### Utilizando el generador de código PHP
 El generador de código PHP del framework, es un sencillo script escrito en Python que se encarga de generar archivos base por nosotros. Vamos a crear un controlador con una vista utilizando el generador.
@@ -161,4 +175,4 @@ python gen.py cv Hola
 
 Luego de esto ya estaría creado y perfectamente configurado un controlador y una vista para ese controlador, así que si accedemos a http://url.com/hola/ veremos el controlador perfectamente creado, podemos revisar en **./core/controllers/** y veremos un archivo llamado holaController.php con el contenido programado, igual pasará con la vista que fue generada en **./templates/hola/hola.phtml**
 
-**Una vez terminado de entender los controladores, recomiendo pasar a ver los modelos y dejar para el final las vistas**
+[Capítulo Anterior](https://github.com/prinick96/Ocrend-Framework/wiki/Instalaci%C3%B3n) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Modelos)
