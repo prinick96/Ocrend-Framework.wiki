@@ -3,7 +3,7 @@
 Las rutas, son la solución para las URL's Amigables que ofrece Ocrend Framework, es importante saber que éstas no se manejan en el sistema como variables **$_GET**, para evitar que posibles caracteres allí activen alertas innecesarias del **Firewall**, sin embargo aquí se presenta una solución para garantizar seguridad en estas rutas.
 
 
-Existen tres rutas básicas por defecto, predefinidas por el mismo framework, sin embargo estas no son las únicas que podemos manejar, más adelante se explica en detalle como añadir más rutas a nuestro sistema, pero antes veamos cómo funcionan y cómo usar las rutas que trae el framework por defecto.
+Existen tres rutas básicas por defecto, predefinidas por el mismo framework, sin embargo éstas no son las únicas que podemos manejar, más adelante se explica en detalle como añadir más rutas a nuestro sistema, pero antes veamos cómo funcionan y cómo usar las rutas que trae el framework por defecto.
 
 
 La arquitectura de las rutas por defecto es **controlador/metodo/id** la utilidad de estas tres rutas ha sido descrita en el capítulo de [Controladores](https://github.com/prinick96/Ocrend-Framework/wiki/Controladores) y se ha explicado como acceder a ellas desde un Controlador.
