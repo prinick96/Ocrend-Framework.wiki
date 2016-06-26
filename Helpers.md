@@ -33,7 +33,7 @@ Helper::load('files');
 Se puede apreciar que, para cargar el Helper solo hay que escribir en minúsculas preferiblemente, el nombre del archivo del helper ubicado en **./core/kernel/helpers/** que posee el mismo nombre que la clase misma.
 
 
-Los helpers se pueden usa en cualquier punto del programa.
+Los helpers se pueden usar en cualquier punto del programa.
 
 
 Pasemos a documentar los helpers existentes hasta ahora.
