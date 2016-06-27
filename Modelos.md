@@ -1,7 +1,7 @@
 ## Modelos
 
 ### Lógica de la estructura
-Los modelos son la parte que se encargará de manejar la lógica e interacción completa con la base de datos. Estos son llamados desde el Controlador para entregar la información a la vista (los templates twig).
+Los modelos son la parte que se encargará de manejar la lógica e interacción completa con la base de datos. Estos son llamados desde el Controlador para entregar la información a la vista (los templates Plates).
 
 
 Los modelos se crean en **./core/models/**, para crear un modelo hay que tener en cuenta que **el nombre del archivo debe ser igual al nombre de la clase**, por ejemplo para un archivo llamado **Modelo.php**, el contenido del archivo debe ser:
@@ -138,9 +138,10 @@ Cada posición del arreglo principal contiene un arreglo asociativo, con el nomb
 ##### $this->db->insert()
 Este método se utiliza para insertar elementos a la base de datos, vamos a poner de ejemplo la tabla de usuarios y una inserción donde crearemos un nuevo usuario con su respectivo usuario, password y email.
 ```php
+Helper::load('strings');
 $i = array(
   'user' => $_POST['user'],
-  'pass' => Func::hash($_POST['pass']),
+  'pass' => Strings::hash($_POST['pass']),
   'email' => $_POST['email']
  );
 $this->db->insert('users',$i);
