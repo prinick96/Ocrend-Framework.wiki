@@ -219,6 +219,26 @@ Borra de forma recursiva un directorio completo incluyendo todos los archivos ex
 Files::rm_dir('directorio/a/borrar/');
 ```
 
+#### create_dir()
+
+Crea un directorio con permisos **0777** en la ruta indicada.
+
+
+Recibe como **primer parámetro** la ruta a crear.
+
+Recibe como **segundo parámetro** un integer con los permisos asociados, por defecto es **0777**
+
+
+Devuelve un valor booleando, siendo **true** si se creó con éxito o **false** si ya existe el directorio o existió algún problema en la creación.
+
+```php
+if(Files::create_dir('./mi/directorio/')) {
+echo 'Directorio creado correctamente';
+} else {
+echo 'Algo pasó';
+}
+```
+
 ### Strings
 
 Helper con funciones auxiliares para tratamiento de cadenas de texto.
