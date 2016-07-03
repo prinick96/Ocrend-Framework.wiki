@@ -23,7 +23,7 @@ Ofrece información acerca de:
 Los últimos dos, no toman en cuenta la el peso del Debug.
 
 
-Adicional a esto, cuando el modo debug está activo, todas las peticiones AJAX revelan en la consola de JavaScript el contenido recibido. Es ideal para detectar errores en PHP desde la consola de javascript cuando usamos AJAX.
+Adicional a esto, cuando el modo debug está activo, todas las peticiones AJAX revelan en la consola de JavaScript (**F12**) el contenido recibido. Es ideal para detectar errores en PHP desde la consola de javascript cuando usamos AJAX.
 
 
 Con el debug activo, probar iniciar sesión para ver la muestra del json recibido por Login.php
