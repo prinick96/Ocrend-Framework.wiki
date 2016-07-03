@@ -21,7 +21,7 @@ Ofrece información acerca de:
 * Tiempo de ejecución de cada página
 * Memoria RAM consumida por cada usuario en el servidor
 
-Los últimos dos, no toman en cuenta la el peso del Debug.
+Los últimos dos, no toman en cuenta el Debug.
 
 
 Adicional a esto, cuando el modo debug está activo, todas las peticiones AJAX revelan en la consola de JavaScript (**F12**) el contenido recibido. Es ideal para detectar errores en PHP desde la consola de javascript cuando usamos AJAX.
