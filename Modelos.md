@@ -269,7 +269,7 @@ Es todo lo que necesitamos hacer, no hay necesidad de utilizar **namespaces** ni
 ### Crear un modelo con el Generador
 Sí no queremos escribir código para el modelo, ni tomarnos la molestia de manualmente crear el archivo podemos optar por el generador de código.
 
-**Necesita python 2.* para funcionar**
+**Necesita python para funcionar**
 
 Vamos a la ruta en donde tenemos el framework:
 ```
