@@ -49,10 +49,17 @@ public function __construct() {
 ```
 Si no se pasa este parámetro, por defecto se estará conectando a lo que esté definido en **DATABASE['name']** en **config.php**
 
-El **segundo parámetro** es el tipo de base de datos a la cual queremos conectar, **MySQL**, **Oracle**, **PostgreSQL**, **MS SQL**, **SQLite**, **CUBRID**, **Interbase/Firebid** ó **ODBC**.
+El **segundo parámetro** es el tipo de base de datos a la cual queremos conectar, la lista de parámetros soportados es:
+  * mysql
+  * sqlite
+  * oracle
+  * postgresql
+  * cubrid
+  * firebird
+  * odbc
 ```php
 public function __construct() {
-  parent::__construct('mibasededatos_en_postgresql','pgsql');
+  parent::__construct('mibasededatos.sqlite','sqlite');
 #...
 ```
 Si no se pasa este parámetro, por defecto se estará utilizando el motor **mysql** definido en **DATABASE['motor']** en **config.php**
