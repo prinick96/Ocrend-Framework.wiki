@@ -165,7 +165,7 @@ Si no se accede con esa estructura, nos redireccionará al index esté o no la s
 ### Utilizando el generador de código PHP
 El generador de código PHP del framework, es un sencillo script escrito en Python que se encarga de generar archivos base por nosotros. Vamos a crear un controlador con una vista utilizando el generador.
 
-**se requiere python 2 instalado para que funcione**
+**Se requiere python instalado para que funcione**
 
 Asumiendo que se tiene instalado, vamos a nuestra consola sea Windows/Mac/Linux:
 ```
