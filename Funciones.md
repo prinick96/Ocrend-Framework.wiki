@@ -59,13 +59,13 @@ echo Func::convert(1024); # Mostrará en pantalla 1 kb
 
 Redirecciona a otra página, recibe como parámetro el sitio a donde se va a direccionar, si no se pasa ningún parámetro redireccionará a la página principal definida en **URL** dentro de **config.php**
 
-```
+```php
 # Alerta: ¡Cuidado se coloca un echo antes de usar esta función!
 Func::redir('error/');
 ```
 
 O a otro sitio externo.
-```
+```php
 Func::redir('http://www.ocrend.com');
 ```
 
