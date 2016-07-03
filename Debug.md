@@ -29,4 +29,4 @@ Adicional a esto, cuando el modo debug está activo, todas las peticiones AJAX r
 
 Con el debug activo, probar iniciar sesión para ver la muestra del json recibido por Login.php
 
-[Capítulo Anterior](https://github.com/prinick96/Ocrend-Framework/wiki/Firewall) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Vistas)
+[Capítulo Anterior](https://github.com/prinick96/Ocrend-Framework/wiki/Firewall) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Generador)
