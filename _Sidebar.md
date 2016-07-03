@@ -12,5 +12,6 @@
 7. [Funciones](https://github.com/prinick96/Ocrend-Framework/wiki/Funciones)
 8. [Firewall](https://github.com/prinick96/Ocrend-Framework/wiki/Firewall)
 9. [Debug](https://github.com/prinick96/Ocrend-Framework/wiki/Debug)
-10. [Vistas](https://github.com/prinick96/Ocrend-Framework/wiki/Vistas)
-11. [Api Rest](https://github.com/prinick96/Ocrend-Framework/wiki/Api)
+10. [Generador](https://github.com/prinick96/Ocrend-Framework/wiki/Generador)
+11. [Vistas](https://github.com/prinick96/Ocrend-Framework/wiki/Vistas)
+12. [Api Rest](https://github.com/prinick96/Ocrend-Framework/wiki/Api)
