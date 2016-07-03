@@ -14,6 +14,7 @@ Ofrece información acerca de:
 * Variables **$_POST** enviadas
 * Variables **$_GET** enviadas (Las URL amigables no se envían por GET)
 * Variables **$_FILES** enviadas
+* Querys cargadas en la página
 * Host al que se intenta conectar con la base de datos
 * Base de datos a la que se intenta conectar por defecto
 * Estado del firewall
