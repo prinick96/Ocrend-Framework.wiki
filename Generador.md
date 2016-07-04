@@ -161,4 +161,5 @@ $('#{{view}}').click(function(){
 ```
 
 Donde **{{view}}** es el nombre de la vista asociada, que tiene el mismo nombre asociado al modelo.
+
 **{{method}}** será get o post según sea el método elegido en el comando para al crear el modelo.
