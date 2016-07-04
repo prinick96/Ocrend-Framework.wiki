@@ -14,7 +14,7 @@ Es un framework sencillo escrito en **PHP 7** que utiliza la arquitectura **MVC*
 * No estás interesado en aprender un framework gigante como Symfony, Laravel o ZendFramework
 * No necesitas gestionar rutas usando namespaces o requires/includes, el framework lo hace por tí
 * Incluye Slim framework 3 en sus dependencias, para manejo de API REST correctamente configurado
-* Soporte de múltiples bases de datos con distintos motores usando PDO
+* Soporte de múltiples bases de datos con distintos motores usando PDO **a la vez**
   * MySQL 5.1+ 
   * Oracle 
   * PostgreSQL
