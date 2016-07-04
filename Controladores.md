@@ -34,23 +34,6 @@ La propiedad template, es el encargado de dar acceso, configurar e invocar las v
 ```php
 #'templates' es el directorio por defecto en el que se tendrán las vistas de todo el sistema
 $this->template = new League\Plates\Engine('templates','phtml');
-$this->loadFunctions();
-```
-
-#### $this->template->loadFunctions()
-Este método es utilizado para cargar funciones predefinidas por nosotros en el código, a la vista generada por Plates. 
-
-Se puede ver como ejemplo, por defecto la carga de url_amigable que proviene del [Helper](https://github.com/prinick96/Ocrend-Framework/wiki/Helpers) Strings:
-```php
-Helper::load('strings');
-
-$this->template->registerFunction('url_amigable', function ($var) {
-    return Strings::url_amigable($var);
-});
-```
-Esto permitiría hacer en cualquier vista de la aplicación:
-```phtml
- <b>Hola <?= $this->url_amigable('texto a convertir en url amigable') ?> </b>
 ```
 
 #### $this->isset_id 
