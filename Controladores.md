@@ -36,6 +36,9 @@ La propiedad template, es el encargado de dar acceso, configurar e invocar las v
 $this->template = new League\Plates\Engine('templates','phtml');
 ```
 
+#### $this->route
+La propiedad route, nos permite acceder a los métodos setRoute y getRoute para controlar rutas de URL Amigables de forma global o individuales para nuestros controladores, para ver una documentación detalla y el uso de esta propiedad se recomienda directamente la lectura sobre las [Rutas](https://github.com/prinick96/Ocrend-Framework/wiki/Rutas)
+
 #### $this->isset_id 
 La propiedad isset_id es un valor booleano que nos permitirá tener control en todo momento sobre la variable **ID** que podamos utilizar para diversas situaciones, será true cuando esta variable sea numérica, mayor o igual a 1 y esté definida en la URL amigable. La utilidad de la propiedad es para cuando necesitemos por ejemplo, mostrar el perfil de un usuario, el proceso sería algo como **perfil/ver/id** donde **perfil** sería el nombre del controlador, **ver** sería el nombre de la acción/método, e **id** sería la variable que en este caso contendría el id asociado en la base de datos del usuario, nos es útil saber que si alguien está visitando esa página, esté definido el ID, que sea un número y lógicamente mayor o igual a 1.
 
