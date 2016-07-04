@@ -190,6 +190,24 @@ $extension = Files::write_file('archivo.doc');
 $extension === 'doc'
 ```
 
+### file_size() 
+
+Devuelve el tamaño en Kb de un fichero, recibe como parámetro la ruta del fichero.
+```php
+$tamanio = Files::file_size('./mifichero.png');
+# Entonces
+$tamanio === 103 # Suponiendo que pesa 103 Kb
+```
+
+### date_file() 
+
+Devuelve la fecha y hora exacta de creación de un archivo, recibe como parámetro la ruta del fichero.
+```php
+$tamanio = Files::date__size('./mifichero.png');
+# Entonces
+$tamanio === '01-01-1996 09:10:11' # Suponiendo que en esa fecha fue creado
+```
+
 #### is_image()
 
 Devuelve **true** si un archivo es una imagen y **false** si no lo es, solo recibe un parámetro y es el nombre/ruta de la imagen, la función considera como imagen sólo a los formatos ** jpg - png - gif - jpeg**
