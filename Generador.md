@@ -117,4 +117,48 @@ $app->{{MÉTODO}}('/mimodelo',function($request, $response){
 });
 ```
 
-Donde **{{MÉTODO}}** es el nombre del método elegido según sea el caso será get o post.
+Donde **{{MÉTODO}}** es el nombre del método elegido, según sea el caso será get o post. El contenido colocado aquí se genera directamente dentro del archivo **gen.py**
+
+
+Adicional a la modificación del archivo en la API REST, se genera un tercer archivo **JavaScript** que contiene un código básico para la comunicación vía AJAX en **./views/app/js/mimodelo.js**, el contenido de este archivo estará directamente ligado al contenido método elegido. La plantilla desde donde se toma este archivo está ubicada en **./generator/js.g**
+```javascript
+$('#{{view}}').click(function(){
+
+  var error_icon = '<span class="glyphicon glyphicon-exclamation-sign" aria-hidden="true"></span> ',
+      success_icon = '<span class="glyphicon glyphicon-ok" aria-hidden="true"></span> ',
+      process_icon = '<span class="fa fa-spinner fa-spin" aria-hidden="true"></span> ';
+
+  $('#ajax_{{view}}').removeClass('alert-danger');
+  $('#ajax_{{view}}').removeClass('alert-warning');
+  $('#ajax_{{view}}').addClass('alert-warning');
+  $("#ajax_{{view}}").html(process_icon  + 'Procesando por favor espere...');
+  $('#ajax_{{view}}').removeClass('hide');
+
+  $.ajax({
+    type : "{{method}}",
+    url : "api/{{view}}",
+    data : $('#{{view}}_form').serialize(),
+    success : function(json) {
+      var obj = jQuery.parseJSON(json);
+      if(obj.success == 1) {
+        $('#ajax_{{view}}').html(success_icon + obj.message);
+        $("#ajax_{{view}}").removeClass('alert-warning');
+        $("#ajax_{{view}}").addClass('alert-success');
+        setTimeout(function(){
+          location.reload();
+        },1000);
+      } else {
+        $('#ajax_{{view}}').html(error_icon  + obj.message);
+        $("#ajax_{{view}}").removeClass('alert-warning');
+        $("#ajax_{{view}}").addClass('alert-danger');
+      }
+    },
+    error : function() {
+      window.alert('#{{view}} ERORR');
+    }
+  });
+});
+```
+
+Donde **{{view}}** es el nombre de la vista asociada, que tiene el mismo nombre asociado al modelo.
+**{{method}}** será get o post según sea el método elegido en el comando para al crear el modelo.
