@@ -39,7 +39,7 @@ public function __destruct() {
 La clase Models es una clase abstracta, es la padre de todos los Modelos y la que distribuye información que queramos compartir de forma global con todos los modelos de nuestra aplicación. Esta clase no puede ser instanciada.
 
 #### parent::__construct();
-Recibe dos parámetros opcionales.
+Recibe tres parámetros opcionales.
 
 El **primer parámetro** es el nombre de la base de datos a la cual se quiere conectar desde el Modelo, por ejemplo:
 ```php
@@ -48,6 +48,7 @@ public function __construct() {
 #...
 ```
 Si no se pasa este parámetro, por defecto se estará conectando a lo que esté definido en **DATABASE['name']** en **config.php**
+
 
 El **segundo parámetro** es el tipo de base de datos a la cual queremos conectar, la lista de parámetros soportados es:
   * mysql
@@ -64,8 +65,43 @@ public function __construct() {
 ```
 Si no se pasa este parámetro, por defecto se estará utilizando el motor **mysql** definido en **DATABASE['motor']** en **config.php**
 
+
+El **tercer parámetro** está definido para cuando queremos conectarnos a una nueva base de datos distinta a la que ya nos hayamos conectado previamente, es un valor boolean que define **true** cuando queremos que nuestro modelo cada vez que se llame instancie una nueva conexión y **false** cuando no, este parámetro es opcional y por defecto es **false**.
+
+Tomemos de ejemplo que desde un **Controlador** hacemos:
+```php
+# Este modelo se conectar por defecto a MySQL
+new MiModelo; 
+# En este modelo, nos conectamos a SQLite (o podría conectar también a MySQL pero a una base de datos distinta)
+new MiModeloDos; 
+```
+
+Si en MiModeloDos tenemos:
+```php
+parent::__construct('mibasededatos.db','sqlite');
+```
+
+**NO FUNCIONARÁ** la conexión con SQLite puesto que previamente se está conectando a MySQL en **MiModelo**, ya que este se instancia primero, pasaría lo mismo si hacemos desde el Controlador:
+```php
+# En este modelo, nos conectamos a SQLite (o podría conectar también a MySQL pero a una base de datos distinta)
+new MiModeloDos; 
+# Este modelo se conectar por defecto a MySQL
+new MiModelo; 
+```
+
+En **MiModelo** no obtendríamos conexión alguna con MySQL puesto que ya hay una instancia abierta de conexión con SQLite generada por **MiModeloDos**.
+
+
+Esto es así, para ahorrar recursos y evitar duplicar instancias a la base de datos de varios modelos cuando pretendemos conectarnos a la misma desde ellos. Para entonces poder crear la conexión a una nueva base de datos distinta, debemos pasar el tercer parámetro al constructor del modelo que se instancia después. Si asumimos que primero se instancia **MiModelo** y luego **MiModeloDos**, entonces en **MiModeloDos** debemos hacer:
+```php
+parent::__construct('mibasededatos.db','sqlite',true);
+```
+
+De esta forma sí se conectará a la base de datos nueva puesto que permitimos la creación de una instancia nueva. Hay que proceder exactamente igual si queremos conectarnos al mismo motor de base de datos, pero a una base de datos distinta. Cada vez que queramos conectarnos a una base de datos diferente a la vez desde un controlador, tenemos que asegurarnos de que desde el orden segundo en adelante, la llamada a modelos nuevos debe poseer el tercer parámetro como **true**.
+
 #### $this->db
 Es la propiedad que se encarga de manejar todo lo referente a la base de datos, es la instancia de la clase Conexión.
+
 ##### $this->db->select()
 Selecciona elementos de una base de datos, recibe dos parámetros obligatorios y dos opcionales.
 ```php
