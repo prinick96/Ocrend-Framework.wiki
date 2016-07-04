@@ -35,3 +35,86 @@ class {{controller}} extends Controllers {
 **{{view}}** es el identificador con nombre de la vista generada asociada al controlador.
 
 [Capítulo Anterior](https://github.com/prinick96/Ocrend-Framework/wiki/Debug) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Vistas)
+
+### Cómo crear un modelo
+
+Simplemente con escribir el comando
+```
+python gen.py m Mimodelo
+```
+
+Se creará un archivo en **./core/models/Mimodelo.php**, el contenido de este archivo se carga desde **./generator/m.g**, si modificamos este archivo directamente podremos modificar lo que se escribe al momento de crearse un modelo.
+```php
+<?php
+
+final class {{model}} extends Models implements OCREND {
+
+  public function __construct() {
+    parent::__construct();
+  }
+
+  public function __destruct() {
+    parent::__destruct();
+  }
+
+}
+
+?>
+```
+
+**{{model}}** es el identificador del nombre que se ha generado para el modelo.
+
+### Cómo crear un modelo asociado a la API REST
+
+Simplemente con escribir alguno de estos dos comandos
+```
+python gen.py ma:get Mimodelo
+```
+```
+python gen.py ma:post Mimodelo
+```
+
+Se creará un archivo en **./core/models/Mimodelo.php**, el contenido de este archivo se carga desde **./generator/ma.g**, si modificamos este archivo directamente podremos modificar lo que se escribe al momento de crearse un modelo.
+```php
+<?php
+
+final class {{model}} extends Models implements OCREND {
+
+  public function __construct() {
+    parent::__construct();
+  }
+
+  final public function Foo(array $data) : array {
+    # ...
+    return array('success' => 0, 'message' => 'funcionando');
+  }
+
+  public function __destruct() {
+    parent::__destruct();
+  }
+
+}
+
+?>
+```
+
+**{{model}}** es el identificador del nombre que se ha generado para el modelo.
+
+Además de el archivo propio del modelo, según el método elegido para la API REST, se editará **./api/http/get.php** ó **./api/http/post.php**, el método se define seguido de los dos puntos luego de la **a** en el comando, a:**get**, a:**post**
+
+Al editarse alguno de los dos archivos se generará esta estructura al final del archivo correspondiente al método:
+```php
+/**
+  * ¿que hace (el modelo que se invoca desde aqui)?
+  * @return ¿que retorna?, ¡un json por favor!
+*/
+$app->{{MÉTODO}}('/mimodelo',function($request, $response){
+
+  $reg = new Mimodelo();
+  $response->withJson($reg->Foo($_{{MÉTODO}}));
+
+  return $response;
+});
+```
+
+Donde **{{MÉTODO}}** es el nombre del método elegido según sea el caso será get o post.
