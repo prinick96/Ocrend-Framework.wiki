@@ -3,10 +3,7 @@
 **El generador de código está escrito en Python, para poder utilizarlo se requiere tener el intérprete de Python instalado.**
 
 
-Tiene como propósito ahorrar la tediosa tarea de escribir constantemente el mismo código cada vez que necesitemos crear un controlador, una vista, un modelo o crear una petición a la API REST, su uso es muy básico y se pude encontrar ayuda guiada de comandos con sólamente escribir:
-```
-python gen.py -ayuda
-```
+Tiene como propósito ahorrar la tediosa tarea de escribir constantemente el mismo código cada vez que necesitemos crear un controlador, una vista, un modelo o crear una petición a la API REST, su uso es muy básico e intuitivo.
 
 ### Cómo crear un controlador
 
