@@ -34,8 +34,6 @@ class {{controller}} extends Controllers {
 **{{controller}}** es el identificador en donde se colocará el nombre del controlador generado.
 **{{view}}** es el identificador con nombre de la vista generada asociada al controlador.
 
-[Capítulo Anterior](https://github.com/prinick96/Ocrend-Framework/wiki/Debug) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Vistas)
-
 ### Cómo crear un modelo
 
 Simplemente con escribir el comando
@@ -163,3 +161,89 @@ $('#{{view}}').click(function(){
 Donde **{{view}}** es el nombre de la vista asociada, que tiene el mismo nombre asociado al modelo.
 
 **{{method}}** será get o post según sea el método elegido en el comando para al crear el modelo.
+
+### Cómo crear una vista
+
+Simplemente con escribir el comando
+```php
+python gen.py v MiVista
+```
+
+Esto generará en **./templates/mivista/mivista.phtml** el siguiente contenido:
+```html
+<?= $this->insert('overall/header') ?>
+<body class="framework">
+
+  <div class="logo">
+    <h3><?= strtoupper(APP) ?></h3>
+  </div>
+
+  <div class="content">
+    <div class="ocrend-welcome">
+      <span class="ocrend-welcome">Vista Ejemplo</span>
+      <span class="ocrend-welcome-subtitle">Ejemplo de Vista</span>
+    </div>
+    <div class="form-actions">
+      <p>Ejemplo generador</p>
+
+      <?= $this->insert('overall/modules') ?>
+
+    </div>
+
+    <?= $this->insert('overall/footer') ?>
+
+  </div>
+</body>
+</html>
+```
+El contenido de la vista generada, la plantilla puede ser modificada si se edita el fichero **./generator/v.g**
+
+
+Adicionalmente, si creamos un modelo y también una acción en la API REST, es decir si hacemos cualquiera de estos cuatro comandos:
+```
+python gen.py mvca:get Modulo
+python gen.py mvca:post Modulo
+python gen.py mva:get Modulo
+gen.py mva:post Modulo
+```
+Además de generarse los respectivos modelos/controladores o ambos según el que usemos, se generará también la modificación en get.php o post.php según sea el caso y el javascript descrito anteriormente, sin embargo la vista que se genera contiene un formulario de ejemplo:
+```html
+<?= $this->insert('overall/header') ?>
+<body class="framework">
+
+  <div class="logo">
+    <h3><?= strtoupper(APP) ?></h3>
+  </div>
+
+  <div class="content">
+    <div class="ocrend-welcome">
+      <span class="ocrend-welcome">Vista Ejemplo</span>
+      <span class="ocrend-welcome-subtitle">Ejemplo de Vista</span>
+    </div>
+    <div class="form-actions">
+      <p>Ejemplo generador</p>
+
+      <form id="{{action}}_form" role="form">
+        <div class="alert hide" id="ajax_{{action}}"></div>
+        <div class="form-group">
+          <label class="cole">Ejemplo:</label>
+          <input type="text" class="form-control form-input" name="ejemplo" placeholder="Escribe algo..." />
+        </div>
+        <div class="form-group">
+          <button type="button" id="{{action}}" class="btn red  btn-block">Enviar</button>
+        </div>
+      </form>
+
+      <?= $this->insert('overall/modules') ?>
+    </div>
+
+    <?= $this->insert('overall/footer') ?>
+    <script src="views/app/js/{{action}}.js"></script>
+
+  </div>
+</body>
+</html>
+```
+El contenido de esta plantilla es modificable en el archivo **./generator/va.g**
+
+[Capítulo Anterior](https://github.com/prinick96/Ocrend-Framework/wiki/Debug) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Vistas)
