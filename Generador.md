@@ -246,4 +246,9 @@ Además de generarse los respectivos modelos/controladores o ambos según el que
 ```
 El contenido de esta plantilla es modificable en el archivo **./generator/va.g**
 
+### Obtener más ayuda
+```
+python gen.py -ayuda
+```
+
 [Capítulo Anterior](https://github.com/prinick96/Ocrend-Framework/wiki/Debug) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Vistas)
