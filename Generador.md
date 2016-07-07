@@ -246,6 +246,9 @@ Además de generarse los respectivos modelos/controladores o ambos según el que
 ```
 El contenido de esta plantilla es modificable en el archivo **./generator/va.g**
 
+
+Donde **{{action}}** es el nombre de la vista generada.
+
 ### Obtener más ayuda
 ```
 python gen.py -ayuda
