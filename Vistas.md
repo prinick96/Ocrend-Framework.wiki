@@ -189,6 +189,22 @@ echo $this->template->render('home/home', array(
 
 ### Usar helpers y funciones desde la vista
 
+Para utilizar un helper, este **debe ser previamente cargado desde el controlador que renderiza la vista**, para ver como cargar un helper, ir a la documentación acerca de los [Helpers](https://github.com/prinick96/Ocrend-Framework/wiki/Helpers)
+
+```php
+# Desde nuestro controlador
+Helper::load('files');
+echo $this->template->render('home/home');
+
+# Desde la vista
+La extensión es <?= Files::get_file_ext('hola.jpg') ?>
+```
+
+Para utilizar una función, simplemente bastaría con hacer desde la vista:
+```
+<img src="<?= Func::get_gravatar('princk093@gmail.com',50) ?>" />
+```
+
 ### Acceder a variables nativas globales y funciones nativas de PHP
 Podemos en todo momento, acceder a **cualquier** función/variable nativa de PHP, ejemplos:
 ```php
