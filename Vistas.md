@@ -1,7 +1,7 @@
 ## Vistas
 
 Las vistas son la parte no lógica de nuestra aplicación, aquella que contiene todo referente a diseño web, más que todo el HTML propio, previamente hemos visto el funcionamiento de los [Controladores](https://github.com/prinick96/Ocrend-Framework/wiki/Controladores) y sabemos que desde allí podemos renderizar una vista utilizando la propiedad **$this->template**
-```
+```php
 echo $this->template->render('carpeta/archivo');
 ```
 
@@ -9,7 +9,7 @@ También sabemos que la extensión por defecto para los archivos que contienen e
 
 
 Estos datos por defecto, pueden ser cambiados directamente desde **./core/kernel/Controllers.php**
-```
+```php
 $this->template = new League\Plates\Engine('templates','phtml');
 ```
 
@@ -18,7 +18,7 @@ $this->template = new League\Plates\Engine('templates','phtml');
 Podemos pasar variables a nuestra vista para su uso, éstas pueden contener **cualquier cosa**, pueden ser objetos, arreglos, matríces, cubos, cubos dentro de cubos, enteros, booleanos, strings, flotantes, etc. 
 
 Para ello sólo hemos de pasarlos dentro de un arreglo desde nuestro controlador, vamos a tomar de ejemplo la vista **home.phtml** y el controlador **homeController**, abrimos el controlador del home y vamos al a línea en la que se renderiza la vista.
-```
+```php
 /*
  * render() recibe dos parámetros, el primero es la vista a renderizar, y el segundo es un arreglo con las variables
  * que deseamos pasar a nuestra vista, ya sabemos qué contenido pueden tener las mismas.
