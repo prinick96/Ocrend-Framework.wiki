@@ -50,10 +50,21 @@ echo $this->template->render('home/home', array(
 Podríamos hacer cosas como estas:
 ```php
 Hola <?=  $mivariable ?>
+```
+```php
 En el arreglo <?= $un_arreglo['a'] ?>
+```
+```php
 Uno mas dos es <?= $entero + 2 ?>
-¿Es verdad?: <?= $booleana ? 'Sí' : 'No' ?> # Simplemente usamos el [operador ternario](http://php.net/manual/es/language.operators.comparison.php) sobre la variable
+```
+Simplemente usamos el [operador ternario](http://php.net/manual/es/language.operators.comparison.php) sobre la variable`
+```php
+¿Es verdad?: <?= $booleana ? 'Sí' : 'No' ?> 
+```
+```php
 Uno coma cinco por 10 es <?= $flotante * 10 ?> 
+```
+```php
 # Para que esta instrucción no de error obviamente test() debe ser un método de Miclase
 En el objeto que estamos instanciando, el metodo test(): <?= $objeto->test() ?>
 ```
