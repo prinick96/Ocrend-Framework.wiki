@@ -57,7 +57,7 @@ En el arreglo <?= $un_arreglo['a'] ?>
 ```php
 Uno mas dos es <?= $entero + 2 ?>
 ```
-Simplemente usamos el [operador ternario](http://php.net/manual/es/language.operators.comparison.php) sobre la variable`
+Simplemente usamos el [operador ternario](http://php.net/manual/es/language.operators.comparison.php) sobre la variable
 ```php
 ¿Es verdad?: <?= $booleana ? 'Sí' : 'No' ?> 
 ```
