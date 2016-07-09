@@ -68,6 +68,10 @@ Uno coma cinco por 10 es <?= $flotante * 10 ?>
 # Para que esta instrucción no de error obviamente test() debe ser un método de Miclase
 En el objeto que estamos instanciando, el metodo test(): <?= $objeto->test() ?>
 ```
+Si en algún momento queremos escapar HTML, podemos hacer algo cómo
+```php
+<?= $this->e('<b>no saldré en negrilla</b>') ?>
+```
 
 ### Estructuras selectivas (if, switch)
 
@@ -229,6 +233,82 @@ Podemos en todo momento, acceder a **cualquier** función/variable nativa de PHP
   Sí
 <?php endif ?>
 ```
+
+### Crear una vista usando el generador
+Simplemente con escribir el comando
+```php
+python gen.py v MiVista
+```
+
+Esto generará en **./templates/mivista/mivista.phtml** el siguiente contenido:
+```html
+<?= $this->insert('overall/header') ?>
+<body class="framework">
+
+  <div class="logo">
+    <h3><?= strtoupper(APP) ?></h3>
+  </div>
+
+  <div class="content">
+    <div class="ocrend-welcome">
+      <span class="ocrend-welcome">Vista Ejemplo</span>
+      <span class="ocrend-welcome-subtitle">Ejemplo de Vista</span>
+    </div>
+    <div class="form-actions">
+      <p>Ejemplo generador</p>
+
+      <?= $this->insert('overall/modules') ?>
+
+    </div>
+
+    <?= $this->insert('overall/footer') ?>
+
+  </div>
+</body>
+</html>
+```
+El contenido de la vista generada, la plantilla puede ser modificada si se edita el fichero **./generator/v.g** siendo esto extremadamente útil, para cuando ya tenemos un diseño web definido en nuestra aplicación, si queremos que el generador escriba por nosotros una vista con el diseño web que tenemos definido sólo editamos el molde en **v.g**, y en **va.g**, éste último se genera cuando hacemos contenido con la API REST.
+
+### Incluir otras vistas desde nuestra vista
+
+Si abrimos **home/home.phtml** podemos notar que hay ciertas instrucciones similares a esta:
+```php
+<?= $this->insert('overall/header') ?>
+```
+
+Con ésto, básicamente estoy incluyendo al archivo que se encuentra en *./templates/overall/header.phtml** y plasmando su contenido en nuestra vista. Si abrimos ese archivo se puede apreciar que contiene HTML con el <head> de nuestra aplicación y el inicio de la declaración de la etiqueta <html>, nosotros podemos estructurar en módulos los archivos de nuestro HTML para que si tenemos alguno que se tenga que reutilizar en todas las páginas, lo creemos una sola vez y lo incluimos directamente en todas las páginas que lo requieran. Por lo que si editamos este archivo, surgirá efecto la modificación en todas las vistas que lo incluyan.
+
+Hagamos la prueba, creemos un archivo en  *./templates/overall/hola.phtml** y coloquemos este contenido:
+```html
+<p>Hola que pasa</p>
+``` 
+Ahora desde cualquier vista, vamos a incluirlo:
+```php
+<?= $this->insert('overall/hola') ?>
+```
+
+De hecho podemos incluirlo todas las veces que queramos:
+```php
+<?= $this->insert('overall/hola') ?>
+<?= $this->insert('overall/hola') ?>
+<?= $this->insert('overall/hola') ?>
+<?= $this->insert('overall/hola') ?>
+```
+
+Y veremos como se muestra el contenido desde nuestra vista.
+
+Pero hasta allí no llega, **podemos tener plantillas dentro de las plantillas**, veamos un ejemplo muy sencillo y enseguida observaremos el potencial.
+
+
+En  *./templates/overall/hola.phtml** y coloquemos este contenido:
+```php
+Hola <? $nombre ?>
+```
+Y desde cualquier vista en donde queramos incluir a **hola.phtml** hagamos:
+```php
+<?= $this->insert('overall/hola', array('nombre' => 'Ocrend') ) ?>
+```
+Saldrá en pantalla **Hola Ocrend**.
 
 ### Obtener mayor información
 
