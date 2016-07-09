@@ -11,17 +11,17 @@ Para desactivarlo solo tenemos que ir a **./core/config.php**
 define('FIREWALL', false); # Y establecemos en false.
 ```
 
-Ofrece una protección estricta sobre el paso de valores a través de variables **GET**, por ejemplo, para activar una acción del framework simplemente escribir en la URL.
+Por ejemplo, para activar una acción del framework simplemente escribir en la URL.
 ```
 http://url.com/?variable=*insert
 ```
 Este comportamiento también surge efecto en las conexiones GET que se realizan con la API REST, si en algún punto de nuestra aplicación tenemos una conexión a través de ajax mediante el método GET, cualquier información será analizada por el firewall y si detecta algún posible caracter peligroso detendrá la ejecución y enviará un mensaje.
 
 
-Además del resultado desplegado en el navegador, en el root del sistema se crea un archivo llamado **__logs__.txt** con un historial de registros para estos ataques / posibles ataques obteniendo información acerca del ente que los provocó.
+Además del resultado desplegado en el navegador, en el root del sistema se crea un archivo llamado **__logs__.log** con un historial de registros para estos ataques / posibles ataques obteniendo información acerca del ente que los provocó.
 
 
-Adicional a esto, ciertas configuraciones en el firewall permiten manda un correo electrónico de alerta a un email especificado en las configuraciones cada vez que se detecte un ataque y se añada una nueva linea al historial de logs.
+Adicional a esto, ciertas configuraciones en el firewall permiten mandar un correo electrónico de alerta a un email especificado en las configuraciones cada vez que se detecte un ataque y se añada una nueva linea al historial de logs.
 
 ### Configuración
 
@@ -42,8 +42,11 @@ const FCONF = array(
     'PROTECTION_CLICK_ATTACK' => true,
     'PROTECTION_XSS_ATTACK' => true,
     'PROTECTION_COOKIES' => true,
+    'PROTECTION_COOKIES_LOGS' => true,
     'PROTECTION_POST' => true,
+    'PROTECTION_POST_LOGS' => true,
     'PROTECTION_GET' => true,
+    'PROTECTION_GET_LOGS' => true,
     'PROTECTION_SERVER_OVH' => true,
     'PROTECTION_SERVER_KIMSUFI' => true,
     'PROTECTION_SERVER_DEDIBOX' => true,
@@ -51,7 +54,8 @@ const FCONF = array(
     'PROTECTION_SERVER_OVH_BY_IP' => true,
     'PROTECTION_SERVER_KIMSUFI_BY_IP' => true,
     'PROTECTION_SERVER_DEDIBOX_BY_IP' => true,
-    'PROTECTION_SERVER_DIGICUBE_BY_IP' => true
+    'PROTECTION_SERVER_DIGICUBE_BY_IP' => true,
+    'PROTECTION_ROUTER_STRICT' => false
    );
 ```
 **Si se detecta un ataque y se configura el envío de un email, se utiliza la función mail() de PHP, por lo que si esto sucede desde un servidor que no tenga configurada la salida de emails no se enviará nunca**
@@ -99,5 +103,78 @@ En caso de que aún no se reconozca la IP o no sepamos por alguna razón cual es
  'PROTECTION_RANGE_IP_DENY' => false, 
  'PROTECTION_RANGE_IP_SPAM' => false,
 ```
+
+### Protección GET, POST, COOKIE
+El firewall ofrece cierta protección para variables de tipo GET, POST, COOKIE, cuidando su contenido. Entre todas las protecciones que ofrece, se encuentra la de sanar variables que contiene cualquiera de estos elementos en su contenido:
+```php
+const CT_RULES = ['applet', 'base', 'bgsound', 'blink', 'embed', 'expression',
+  'frame', 'javascript', 'layer', 'link', 'meta', 'object', 'onabort', 'onactivate',
+  'onafterprint', 'onafterupdate', 'onbeforeactivate', 'onbeforecopy', 'onbeforecut',
+  'onbeforedeactivate', 'onbeforeeditfocus', 'onbeforepaste', 'onbeforeprint',
+  'onbeforeunload', 'onbeforeupdate', 'onblur', 'onbounce', 'oncellchange',
+  'onchange', 'onclick', 'oncontextmenu', 'oncontrolselect',
+  'oncopy', 'oncut', 'ondataavailable', 'ondatasetchanged', 'ondatasetcomplete',
+  'ondblclick', 'ondeactivate', 'ondrag', 'ondragend', 'ondragenter', 'ondragleave',
+  'ondragover', 'ondragstart', 'ondrop', 'onerror', 'onerrorupdate',
+  'onfilterchange', 'onfinish', 'onfocus', 'onfocusin', 'onfocusout',
+  'onhelp', 'onkeydown', 'onkeypress', 'onkeyup', 'onlayoutcomplete',
+  'onload', 'onlosecapture', 'onmousedown', 'onmouseenter', 'onmouseleave',
+  'onmousemove', 'onmouseout', 'onmouseover', 'onmouseup',
+  'onmousewheel', 'onmove', 'onmoveend', 'onmovestart',
+  'onpaste', 'onpropertychange', 'onreadystatechange', 'onreset',
+  'onresize', 'onresizeend', 'onresizestart', 'onrowenter', 'onrowexit',
+  'onrowsdelete', 'onrowsinserted', 'onscroll', 'onselect', 'onselectionchange',
+  'onselectstart', 'onstart', 'onstop', 'onsubmit', 'onunload',
+  'script', 'style', 'title', 'vbscript', 'xml'];
+```
+
+Por ejemplo, vamos a suponer que estamos haciendo un blog, y para la creación de una nueva entrada nuestro editor de texto en el blog utiliza **wysiwyg** o simplemente acepta texto en HTML, si entre todo lo que se escriba se encuentran atributos por ejemplo style="unestilo", el firewall lo va a sar, y verificará que "style" no sea potencialmente peligroso. Hará un log que informará de que se realizó una protección POST, GET o COOKIE según sea el caso, si no queremos que se muestren estos logs porque serán acciones frecuentes de nuestro sistema, simplemente debemos colocar en false:
+```php
+    # Si el log se genera por cookies
+    'PROTECTION_COOKIES_LOGS' => false,
+    # Si el log se genera por post
+    'PROTECTION_POST_LOGS' => false,
+    # Si el log se genera por get
+    'PROTECTION_GET_LOGS' => false,
+```
+
+### Protección estricta para el Router
+Por defecto, se dejó claro que el router no filtra ningún tipo de elemento que se pase por las URL amigables ya que estas no son tratadas como variables GET.
+
+Escribir en la URL y accionar:
+```
+http://url.com/home/?v=<script src="algo.js"></script>
+```
+Se puede ver que con el ejemplo anterior, hemos activado al Firewall, sin embargo si hacemos
+```
+http://url.com/home/<script src="algo.js"></script>
+```
+No veremos ninguna alerta, esto sucede porque por defecto no se filtra ningún elemento a través de URL Amigables a menos que tratemos a esa segunda ruta como $this->method o realicemos un filtro manualmente de $this->route->getMethod() en el controlador. Aunque con cualquiera de los dos, no vamos a obtener una alerta del Firewall. 
+
+
+**Si estamos seguros de que no queremos que ese tipo de datos entre en nuestra aplicación a través de la URL amigable, podemos hacer que el firewall filtre por nosotros las URL amigables para que las revise con la misma intensidad que a las variables de tipo GET**
+
+Es decir, vamos a perder la capacidad de pasar algo como: 
+```
+http://url.com/home/hola*
+```
+Sin embargo, rutas como estas:
+```
+http://url.com/home/esto-es-una-url-amigale
+``` 
+Seguirán funcionando sin problema, y ya vuelve a recaer en nuestro uso de la ruta correspondiente para tratar esos "-" si es que lo estamos pasando por el método o por el id o por una ruta creada por nosotros.
+
+
+Para activar la protección estricta para el router, dentro del firewall debemos colocar en **true**:
+```php
+'PROTECTION_ROUTER_STRICT' => true
+```
+
+De esa manera, al realizar
+```
+http://url.com/home/<script src="algo.js"></script>
+```
+Obtendremos una alerta del firewall como si se tratase de una variable GET.
+
 
 [Capítulo Anterior](https://github.com/prinick96/Ocrend-Framework/wiki/Funciones) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Debug)
