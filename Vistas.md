@@ -201,7 +201,7 @@ La extensión es <?= Files::get_file_ext('hola.jpg') ?>
 ```
 
 Para utilizar una función, simplemente bastaría con hacer desde la vista:
-```
+```php
 <img src="<?= Func::get_gravatar('princk093@gmail.com',50) ?>" />
 ```
 
