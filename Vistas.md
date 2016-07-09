@@ -58,6 +58,86 @@ Uno coma cinco por 10 es <?= $flotante * 10 ?>
 En el objeto que estamos instanciando, el metodo test(): <?= $objeto->test() ?>
 ```
 
+### Estructuras selectivas (if, switch)
+
+Se manejan exactamente de la misma manera, solo cambia un poco la sintaxis ya que se utiliza la [sintaxis alternativa](http://php.net/manual/en/control-structures.alternative-syntax.php) de PHP para estructuras de control.
+
+#### If
+Podemos hacer uso del condicional IF y evaluar expresiones tal como lo hacemos en PHP, tomemos de ejemplo:
+```php
+<?php if(true): ?>
+  Hola es verdadero
+<?php else: ?>
+  Hola es falso
+<?php endif ?>
+```
+
+Para trabajar con else if, sería algo como:
+```php
+<?php if(1 == 2): ?>
+  1 es igual a 2
+<?php elseif(2 == 2): ?>
+  2 es igual a 2
+<?php else: ?>
+  ¿Qué?
+<?php endif ?>
+```
+
+#### Switch
+La estructura switch se debe escribir de la siguiente manera:
+```php
+<?php switch('ocrend'): ?>
+  <?php case 'algo': ?>
+    Algo
+  <?php break ?>
+  <?php case 'ocrend': ?>
+   Ocrend
+  <?php break ?>
+  <?php default: ?>
+   Default
+  <?php break ?>
+<?php endswith ?>
+```
+
+Todo esto, evidentemente se puede utilizar con cualquier variable que pasemos a la vista al momento de renderizar.
+
+### Estructuras repetitivas (for, foreach, while)
+
+Todas mantienen exactamente el mismo comportamiento pero se utilizan con una sintaxis un poquito distinta pero aún así familiar y de fácil adaptación si nunca se ha usado.
+
+#### For
+El elemental for, se utiliza de la siguiente manera:
+```php
+<ul>
+  <?php for($x = 0; $x <= 10; $x++): ?>
+     <li><?= $x ?></li>
+  <?php endfor ?>
+</ul>
+```
+
+### While
+El esencial while, se puede utilizar así:
+```php
+<ul>
+   <?php $x = 0 ?>
+   <?php while ($x <= 10): ?>
+      <li><?= $x++ ?></li>
+   <?php endwhile ?>
+</ul>
+```
+Si no queremos que se imprima mientas se incrementa el **$x++**, en vez de utilizar **<?= ?>** usamos **<?php ?>**
+
+#### Foreach
+Para utilizar el foreach, necesitamos iterar sobre un arreglo o sobre un objeto que se pueda iterar.
+```php
+<ul>
+  <?php $arreglo = array('a','b','c','d') ?>
+  <?php foreach($arreglo as $a): ?>
+      <li><?= $a ?></li>
+  <?php endforeach ?>
+</ul>
+```
+
 ### Tratar arreglos desde la vista
 
 Primero que nada, pasemos unos cuantos arreglo a la vista:
@@ -107,5 +187,11 @@ echo $this->template->render('home/home', array(
 
 ```
 
+### Usar helpers y funciones desde la vista
+
+
+### Obtener mayor información
+
+El motor de plantillas que se utiliza es **Plates PHP**, se puede encontrar extensa documentación desde YouTube y desde su página oficial en [Plates](http://platesphp.com/)
 
 [Capítulo Anterior](https://github.com/prinick96/Ocrend-Framework/wiki/Generador) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Api)
