@@ -278,7 +278,7 @@ Si abrimos **home/home.phtml** podemos notar que hay ciertas instrucciones simil
 
 Con ésto, básicamente estoy incluyendo al archivo que se encuentra en *./templates/overall/header.phtml** y plasmando su contenido en nuestra vista. Si abrimos ese archivo se puede apreciar que contiene HTML con el <head> de nuestra aplicación y el inicio de la declaración de la etiqueta <html>, nosotros podemos estructurar en módulos los archivos de nuestro HTML para que si tenemos alguno que se tenga que reutilizar en todas las páginas, lo creemos una sola vez y lo incluimos directamente en todas las páginas que lo requieran. Por lo que si editamos este archivo, surgirá efecto la modificación en todas las vistas que lo incluyan.
 
-Hagamos la prueba, creemos un archivo en  *./templates/overall/hola.phtml** y coloquemos este contenido:
+Hagamos la prueba, creemos un archivo en  **./templates/overall/hola.phtml** y coloquemos este contenido:
 ```html
 <p>Hola que pasa</p>
 ``` 
@@ -300,7 +300,7 @@ Y veremos como se muestra el contenido desde nuestra vista.
 Pero hasta allí no llega, **podemos tener plantillas dentro de las plantillas**, veamos un ejemplo muy sencillo y enseguida observaremos el potencial.
 
 
-En  *./templates/overall/hola.phtml** y coloquemos este contenido:
+En  **./templates/overall/hola.phtml** y coloquemos este contenido:
 ```php
 Hola <? $nombre ?>
 ```
