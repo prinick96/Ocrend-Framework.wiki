@@ -1,6 +1,6 @@
 ## Vistas
 
-Las vistas son la parte no lógica de nuestra aplicación, aquella que contiene todo referente a diseño web, más que todo el HTML propio, previamente hemos visto el funcionamiento de los [Controladores]https://github.com/prinick96/Ocrend-Framework/wiki/Controladores) y sabemos que desde allí podemos renderizar una vista utilizando la propiedad **$this->template**
+Las vistas son la parte no lógica de nuestra aplicación, aquella que contiene todo referente a diseño web, más que todo el HTML propio, previamente hemos visto el funcionamiento de los [Controladores](https://github.com/prinick96/Ocrend-Framework/wiki/Controladores) y sabemos que desde allí podemos renderizar una vista utilizando la propiedad **$this->template**
 ```
 echo $this->template->render('carpeta/archivo');
 ```
