@@ -69,51 +69,16 @@ O a otro sitio externo.
 Func::redir('http://www.ocrend.com');
 ```
 
-### send_mail()
-
-Envía un email con formato HTML a un destinatario. **Para poder enviar el correo, PHPMailer se conecta a los datos configurados en config.php**
-
-string $email, string $name, string $HTML, string $titulo
-
-Recibe como **primer parámetro** el correo electrónico a donde se enviará el email.
-
-Recibe como **segundo parámetro** el nombre del destinatario.
-
-Recibe como **tercer parámetro** el contenido del email en HTML o texto limpio.
-
-Recibe como **cuatro parámetro** el asunto del email.
-
-
-Devuelve **true** si se envió con éxito el email, de lo contrario un **string**con la información del error dictada por **PHPMailer**
+### AllFull()
+La función analiza que todos los datos de un arreglo estén totalmente llenos, como generalmente se recibe información de un formulario por **$_POST** o **$_GET**, éstos son arreglos, si en algún punto queremos que todos los datos recibidos de un formulario $_POST por ejemplo, estén llenos, llamamos a la función y esta nos dirá si están o no todos llenos.
 ```php
-$HTML = '<html><head><link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css" integrity="sha384-1q8mTJOASx8j1Au+a5WDVnPi2lkFfwwEAa8hDDdjZlpLegxhjVME1fgjWPGmkzs7" crossorigin="anonymous"></head>
-<body style="font-family: Verdana;">
-  <section>Hola esto es un ejemplo!</section>
-</body>
-</html>';
-
-$email = Func::send_mail('email_a_donde_se_envia@dominio.com','Nombre del destinatario',$HTML,'Asunto');
-if(true === $email) {
-  echo 'Enviado!';
+if(Func::AllFull($_POST)){
+ #... Todos los campos están llenos
 } else {
-  echo 'ERROR: ' . $email;
+ #... Al menos uno no está lleno
 }
 ```
-
-### pager()
-
-Crea un paginador con números en bootstrap, manejando variables **get** llamadas "pag".
-
-
-Recibe como **primer parámetro** la URL base que permanecerá estática entre las páginas.
-
-Recibe como **segundo parámetro** la cantidad de páginas máximas, como resultado de count en una query.
-
-```php
-echo Func::pager('controlador/parametro1/parametro2/?p=0',5);
-```
-
-**En la lista de reproducción de youtube hay una explicación más extensa.**
+El método devuelve **true** cuando todos están llenos, **false** cuando al menos uno está vacío.
 
 ### get_gravatar()
 
@@ -126,17 +91,5 @@ Recibe como **segundo parámetro** el tamaño final de la imagen en pixels, sól
 ```php
 echo '<img src="', Func::get_gravatar('princk093@gmail.com',32) , '" />';
 ```
-
-### AllFull()
-La función analiza que todos los datos de un arreglo estén totalmente llenos, como generalmente se recibe información de un formulario por **$_POST** o **$_GET**, éstos son arreglos, si en algún punto queremos que todos los datos recibidos de un formulario $_POST por ejemplo, estén llenos, llamamos a la función y esta nos dirá si están o no todos llenos.
-```php
-if(Func::AllFull($_POST)){
- #... Todos los campos están llenos
-} else {
- #... Al menos uno no está lleno
-}
-```
-El método devuelve **true** cuando todos están llenos, **false** cuando al menos uno está vacío.
-
 
 [Capítulo Anterior](https://github.com/prinick96/Ocrend-Framework/wiki/Modelos) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Firewall)
