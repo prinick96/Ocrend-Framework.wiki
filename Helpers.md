@@ -719,6 +719,74 @@ Helper::load('bootstrap');
 
 #### pager()
 
+Renderiza un paginador numérico de la forma [<< anterior - 1 - 2 - 3 - *4* - 5 - 6 - 7 - siguiente >>]
+
+
+El **primer parámetro** Formato de URL de continuidad para el paginador, ejemplo /controlador/otras/rutas/
+
+El **segundo parámetro** Número de páginas totales
+
+El **tercer parámetro** Variable que contiene la página actual, tiene que provenir de $this->route probablemente
+
+El **cuarto parámetro** es un string opcional, que debe contener todas las clases extras que le queramos aplicar al elemento.
+
+El **quinto parámetro** Arreglo que contiene configuración del paginador, es opcional, por defecto es:
+```php
+array(
+    'anterior' => 'Anterior', # Texto del botón 'anterior'
+    'siguiente' => 'Siguiente', # Texto del botón 'siguiente'
+    'i' => 4, # Cantidad de números máximos por la izquierda
+    'd' => 4 # Cantidad de números máximos por la derecha
+  );
+```
+
+##### Ejemplo de uso de un paginador
+
+Vamos a crear un paginador en la vista **home**, por tanto el controlador mencionado abajo será **./core/controllers/homeController.php** y la vista sería **./templates/home/home.phtml**
+
+```php
+# En el controlador
+
+## Creamos una ruta en donde se colocarán los números del paginador
+## Si no existe ninguna otra ruta, sabemos que para llegar a /pag debemos
+## pasar por /home/metodo/id/1 <- es importante saber esto, si no queda claro
+## ir al correspondiente capítulo de rutas
+$this->route->setRoute('/pag','int');
+
+## Tengamos en cuenta, que esto debe ser producto del row() de una probable query SELECT
+## Para este simple ejemplo, sin manejar bases de datos, pondremos un valor fijo
+$paginas_totales = 10;
+
+## Creamos nuestra configuración
+## Si queremos que se tengan los valores por defecto, no pasamos este parámetro
+## Tengamos en cuenta, los valores del arreglo son totalmente modificables
+$config = array(
+  'anterior' => 'Anteriores', # Texto del botón 'anterior'
+  'siguiente' => 'Siguientes', # Texto del botón 'siguiente'
+  'i' => 4, # Cantidad de números máximos por la izquierda
+  'd' => 4 # Cantidad de números máximos por la derecha
+);
+
+## Cargamos el helper de Bootstrap 
+Helper::load('bootstrap');
+
+## Pasamos todo a la vista
+echo $this->template->render('home/home', array(
+  'link' => 'home/metodo/id/',
+  'pag' => $this->route->getRoute('/pan'),
+  'paginas_totales' => $paginas_totales,
+  'config' => $config
+));
+
+
+# En la vista, en algún punto:
+<div class="container">
+  <?= Bootstrap::pager($link,$pag,$paginas_totales,$config) ?>
+</div>
+
+# Jugar con la URL, y pasar entre home/metodo/id/1 hasta home/metodo/id/10 por ejemplo
+```
+
 #### table()
 
 ### Cómo añadir una función a un helper
