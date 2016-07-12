@@ -500,15 +500,132 @@ $arreglo_de_ejemplo = array(
 );
 ```
 
-El **tercer parámetro** es un valor booleano para establecer si se desea que el dropdown se despliegue hacia arriba, por defecto es **false** y se despliega hacia abajo, al establecer **true** se desplegará hacia arriba.
+El **tercer parámetro** es un valor booleano opcional, para establecer si se desea que el dropdown se despliegue hacia arriba, por defecto es **false** y se despliega hacia abajo, al establecer **true** se desplegará hacia arriba.
 
-El **cuatro parámetro** es un string que debe contener todas las clases extras que le queramos aplicar al elemento.
+El **cuatro parámetro** es un string opcional, que debe contener todas las clases extras que le queramos aplicar al elemento.
 
 ```php
 # Desde el controlador
 Helper::load('bootstrap');
+
 # Desde la vista
 <?= Bootstrap::dropdown('Mi Drop', array('url 1' => '#'), true, 'clase css extra') ?>
+```
+
+#### button_dropdown()
+
+Renderiza un botón con un dropdown
+
+
+El **primer parámetro** es el texto que se colocará en el botón.
+
+El **segundo parámetro** es un arreglo asociativo con todos los enlaces que contendrá el Dropdown, donde cada índice asociativo es nombre del enlace y cada valor es la URL a la que direcciona.
+```php
+$arreglo_de_ejemplo = array(
+ 'Enlace 1' => '#',
+ 'Enlace 2' => 'users/',
+ 'Enlace 3' => 'http://ocrend.com'
+);
+```
+El **tercer parámetro** es un parámetro opcional, el tipo de botón de bootstrap a crear, por defecto es 'default' y puede ser 'primary', 'danger', 'success', 'info', 'default', 'warning'
+
+El **cuatro parámetro** es un valor booleano opcional, para establecer si se desea que el dropdown se despliegue hacia arriba, por defecto es **false** y se despliega hacia abajo, al establecer **true** se desplegará hacia arriba.
+
+El **quinto parámetro** es un string opcional, que debe contener todas las clases extras que le queramos aplicar al elemento.
+
+```php
+# Desde el controlador
+Helper::load('bootstrap');
+
+# Desde la vista
+<?= Bootstrap::button_dropdown('Mi Botón', array('url 1' => '#'),'primary', true, 'clase css extra') ?>
+```
+
+#### button()
+
+Crea un botón básico de bootstrap
+
+
+El **primer parámetro** es el texto del botón.
+
+El **segundo parámetro** es opcional, es el tipo de botón, por defecto es 'button'
+
+El **tercer parámetro**  es opcional, es el tipo de botón de bootstrap a crear, por defecto es 'default' y puede ser 'primary', 'danger', 'success', 'info', 'default', 'warning'
+
+El **cuatro parámetro** es opcional, es el valor que quisiéramos poner en una etiqueta **id=""**
+
+El **quinto parámetro** es un string opcional, que debe contener todas las clases extras que le queramos aplicar al elemento.
+
+```php
+# Desde el controlador
+Helper::load('bootstrap');
+
+# Desde la vista
+<?= Bootstrap::button('Botón','submit','success','el_boton','clases adicionales') ?>
+```
+
+#### basic_input()
+
+Renderiza un input básico
+
+
+El **primer parámetro** es el tipo de input a crear, por ejemplo 'text', 'email', 'tel'
+
+El **segundo parámetro** es el nombre del input que se colocará en la propiedad **name=""** y también en **id="id_"**
+
+El **tercer parámetro** es un booleano opcional, por defecto es **false**, al establecer **true** se colocaría la propiedad **required=""**
+
+El **cuatro parámetro** es opcional, por defecto es un string vacío, es lo que se colocaría en la propiedad **value=""**
+
+El **quinto parámetro** es opciona, por defecto es un string vacío, es lo que se colocaría en la propiedad **placeholder=""**
+
+El **sexto parámetro** es un string opcional, que debe contener todas las clases extras que le queramos aplicar al elemento.
+
+```php
+# Desde el controlador
+Helper::load('bootstrap');
+
+# Desde la vista
+<?= Bootstrap::basic_input('text','ejemplo',true,'valor','Escribe algo...','clases extras') ?>
+```
+
+#### basic_select()
+
+Renderiza un input básico
+
+
+El **primer parámetro** es el nombre del select que se colocará en la propiedad **name=""** y también en **id="id_"**
+
+El **segundo parámetro** es un arreglo asociativo con todas las opciones que contendrá el select, donde cada índice asociativo es **value=""** y el valor de cada posición es el nombre entre las etiquetas **option**
+```php
+$arreglo_de_ejemplo = array(
+ '1' => 'uno',
+ '0' => 'dos',
+ '3' => 'tres'
+);
+```
+
+El **tercer parámetro** es un booleano opcional, por defecto es **false**, al establecer **true** y se definirá el select  como **múltiple**
+
+El **cuatro parámetro** es opcional, y su función es tener todos los valores que deben aparecer seleccionados por defecto en el select, esto tiene dos posibles soluciones, si nuestro select no es múltiple, basta con pasar un **string** que tenga el nombre del value="" seleccionado. En caso de ser un select que sí es múltiple, hay que pasar un **array** con todos los value="" seleccionados.
+
+El **quinto parámetro** es un string opcional, que debe contener todas las clases extras que le queramos aplicar al elemento.
+
+```php
+# Desde el controlador
+Helper::load('bootstrap');
+
+# Desde la vista select normal
+<?= Bootstrap::basic_select('ejemplo',array(
+ '1' => 'uno',
+ '0' => 'dos',
+ '3' => 'tres'), false, '0', 'clases extras') ?>
+
+# Desde la vista select múltiple
+<?= Bootstrap::basic_select('ejemplo_multi',array(
+ '1' => 'uno',
+ '0' => 'dos',
+ '3' => 'tres'), true, ['1','3'] , 'clases extras') ?>
 ```
 
 ### Cómo añadir una función a un helper
