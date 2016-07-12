@@ -719,7 +719,7 @@ Helper::load('bootstrap');
 
 #### pager()
 
-Renderiza un paginador numérico de la forma [<< anterior - 1 - 2 - 3 - *4* - 5 - 6 - 7 - siguiente >>]
+Renderiza un paginador numérico de la forma **[<< anterior - 1 - 2 - 3 - *4* - 5 - 6 - 7 - siguiente >>]**
 
 
 El **primer parámetro** Formato de URL de continuidad para el paginador, ejemplo /controlador/otras/rutas/
@@ -773,21 +773,48 @@ Helper::load('bootstrap');
 ## Pasamos todo a la vista
 echo $this->template->render('home/home', array(
   'link' => 'home/metodo/id/',
-  'pag' => $this->route->getRoute('/pan'),
+  'pag' => $this->route->getRoute('/pag'),
   'paginas_totales' => $paginas_totales,
   'config' => $config
 ));
 
 
-# En la vista, en algún punto:
+# En la vista home.phtml, en algún punto:
 <div class="container">
-  <?= Bootstrap::pager($link,$pag,$paginas_totales,$config) ?>
+  <?= Bootstrap::pager($link,$paginas_totales,$pag,'',$config) ?>
 </div>
 
 # Jugar con la URL, y pasar entre home/metodo/id/1 hasta home/metodo/id/10 por ejemplo
 ```
 
 #### table()
+
+Renderiza una tabla con contenido
+
+
+El **primer parámetro** un arreglo con todos los **th**, de la forma
+```php
+$ths = array('titulo 1', 'titulo 2', 'titulo 3');
+```
+
+El **segundo parámetro** un arreglo con todos los valores que llenan la tabla, debe ser en forma de matriz, cada posición del arreglo principal corresponderá a un **tr** y cada posición de los arreglos internos un **td**:
+```php
+$contenido = array(
+ array(1,2,3),
+ array(4,5,6)
+);
+```
+
+El **tercer parámetro** es un string opcional, que debe contener todas las clases extras que le queramos aplicar al elemento.
+
+```php
+# Desde el controlador
+Helper::load('bootstrap');
+
+# Desde la vista
+<?= Bootstrap::table($ths,$contenido,'table-bordered css extra') ?>
+```
+
 
 ### Cómo añadir una función a un helper
 
