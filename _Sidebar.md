@@ -8,6 +8,8 @@
  * [Arrays](https://github.com/prinick96/Ocrend-Framework/wiki/Helpers#arrays)
  * [Files](https://github.com/prinick96/Ocrend-Framework/wiki/Helpers#files)
  * [Strings](https://github.com/prinick96/Ocrend-Framework/wiki/Helpers#strings)
+ * [Emails](https://github.com/prinick96/Ocrend-Framework/wiki/Helpers#emails)
+ * [Bootstrap](https://github.com/prinick96/Ocrend-Framework/wiki/Helpers#bootstrap)
 6. [Modelos](https://github.com/prinick96/Ocrend-Framework/wiki/Modelos)
 7. [Funciones](https://github.com/prinick96/Ocrend-Framework/wiki/Funciones)
 8. [Firewall](https://github.com/prinick96/Ocrend-Framework/wiki/Firewall)
