@@ -233,42 +233,6 @@ Podemos en todo momento, acceder a **cualquier** función/variable nativa de PHP
   Sí
 <?php endif ?>
 ```
-
-### Crear una vista usando el generador
-Simplemente con escribir el comando
-```php
-python gen.py v MiVista
-```
-
-Esto generará en **./templates/mivista/mivista.phtml** el siguiente contenido:
-```html
-<?= $this->insert('overall/header') ?>
-<body class="framework">
-
-  <div class="logo">
-    <h3><?= strtoupper(APP) ?></h3>
-  </div>
-
-  <div class="content">
-    <div class="ocrend-welcome">
-      <span class="ocrend-welcome">Vista Ejemplo</span>
-      <span class="ocrend-welcome-subtitle">Ejemplo de Vista</span>
-    </div>
-    <div class="form-actions">
-      <p>Ejemplo generador</p>
-
-      <?= $this->insert('overall/modules') ?>
-
-    </div>
-
-    <?= $this->insert('overall/footer') ?>
-
-  </div>
-</body>
-</html>
-```
-El contenido de la vista generada, la plantilla puede ser modificada si se edita el fichero **./generator/v.g** siendo esto extremadamente útil, para cuando ya tenemos un diseño web definido en nuestra aplicación, si queremos que el generador escriba por nosotros una vista con el diseño web que tenemos definido sólo editamos el molde en **v.g**, y en **va.g**, éste último se genera cuando hacemos contenido con la API REST.
-
 ### Incluir otras vistas desde nuestra vista
 
 Si abrimos **home/home.phtml** podemos notar que hay ciertas instrucciones similares a esta:
@@ -302,13 +266,49 @@ Pero hasta allí no llega, **podemos tener plantillas dentro de las plantillas**
 
 En  **./templates/overall/hola.phtml** y coloquemos este contenido:
 ```php
-Hola <? $nombre ?>
+Hola <?= $nombre ?>
 ```
 Y desde cualquier vista en donde queramos incluir a **hola.phtml** hagamos:
 ```php
 <?= $this->insert('overall/hola', array('nombre' => 'Ocrend') ) ?>
 ```
 Saldrá en pantalla **Hola Ocrend**.
+
+### Crear una vista usando el generador
+
+Simplemente con escribir el comando
+```php
+python gen.py v MiVista
+```
+
+Esto generará en **./templates/mivista/mivista.phtml** el siguiente contenido:
+```html
+<?= $this->insert('overall/header') ?>
+<body class="framework">
+
+  <div class="logo">
+    <h3><?= strtoupper(APP) ?></h3>
+  </div>
+
+  <div class="content">
+    <div class="ocrend-welcome">
+      <span class="ocrend-welcome">Vista Ejemplo</span>
+      <span class="ocrend-welcome-subtitle">Ejemplo de Vista</span>
+    </div>
+    <div class="form-actions">
+      <p>Ejemplo generador</p>
+
+      <?= $this->insert('overall/modules') ?>
+
+    </div>
+
+    <?= $this->insert('overall/footer') ?>
+
+  </div>
+</body>
+</html>
+```
+El contenido de la vista generada, la plantilla puede ser modificada si se edita el fichero **./generator/v.g** siendo esto extremadamente útil, para cuando ya tenemos un diseño web definido en nuestra aplicación, si queremos que el generador escriba por nosotros una vista con el diseño web que tenemos definido sólo editamos el molde en **v.g**, y en **va.g**, éste último se genera cuando hacemos contenido con la API REST.
 
 ### Obtener mayor información
 
