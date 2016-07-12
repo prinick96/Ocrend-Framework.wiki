@@ -586,7 +586,7 @@ El **sexto parámetro** es un string opcional, que debe contener todas las clase
 Helper::load('bootstrap');
 
 # Desde la vista
-<?= Bootstrap::basic_input('text','ejemplo',true,'valor','Escribe algo...','clases extras') ?>
+<?= Bootstrap::basic_input('text','ejemplo',true,'valor','Escribe algo...','form-input clases extras') ?>
 ```
 
 #### basic_select()
@@ -627,6 +627,99 @@ Helper::load('bootstrap');
  '0' => 'dos',
  '3' => 'tres'), true, ['1','3'] , 'clases extras') ?>
 ```
+
+#### checkbox()
+
+Renderiza un checkbox
+
+
+El **primer parámetro** es el nombre del checkbox que se colocará en la propiedad **name=""** y también en **id="id_"**
+
+El **segundo parámetro** Valor para el checkbox
+
+El **tercer parámetro** es un booleano opcional, por defecto es **false**, al colocar en **true** se clicará el checkbox.
+
+El **cuatro parámetro** es un string opcional, que debe contener todas las clases extras que le queramos aplicar al elemento.
+
+```php
+# Desde el controlador
+Helper::load('bootstrap');
+
+# Desde la vista
+<label class="cole"><?= Bootstrap::checkbox('ejemplo','1',true,'clases extras') ?> soy un check</label>
+```
+
+#### radio()
+
+Renderiza un Radio
+
+
+El **primer parámetro** es el nombre del radio que se colocará en la propiedad **name=""** y también en **id="id_"**
+
+El **segundo parámetro** Valor para el radio
+
+El **tercer parámetro** es un booleano opcional, por defecto es **false**, al colocar en **true** se clicará el radio.
+
+El **cuatro parámetro** es un string opcional, que debe contener todas las clases extras que le queramos aplicar al elemento.
+
+```php
+# Desde el controlador
+Helper::load('bootstrap');
+
+# Desde la vista
+<label class="cole"><?= Bootstrap::radio('ejemplo','1',true,'clases extras') ?> soy un radio</label>
+```
+
+#### textarea()
+
+Renderiza un textarea
+
+
+El **primer parámetro**  es el nombre del radio que se colocará en la propiedad **name=""** y también en **id="id_"**
+
+El **segundo parámetro** es opcional, por defecto es un string vacío
+, define el texto que se coloca en **placeholder=""**
+
+El **tercer parámetro** es opcional, por defecto es un string vacío, define el texto que se coloca de valor
+
+El **cuatro parámetro** es un booleano opcional, por defecto es **false**, al establecer **true** se colocará la etiqueta **required=""**
+
+El **quinto parámetro** es un string opcional, que debe contener todas las clases extras que le queramos aplicar al elemento.
+
+```php
+# Desde el controlador
+Helper::load('bootstrap');
+
+# Desde la vista
+<?= Bootstrap::texatea('ejemplo','Escribe algo...','',false,'form-input clases extras') ?>
+```
+
+#### alert()
+
+Renderiza una alerta
+
+
+El **primer parámetro** es el mensaje a mostrar en la alerta
+
+El **segundo parámetro** es opcional, por defecto es 'danger', es el estilo de la alerta, acepta 'info', 'success', 'danger', 'warning'
+
+El **tercer parámetro** es un booleano opcional, por defecto es **false** si se coloca como true, se añade un botón de cerrar
+
+El **cuatro parámetro** es opcional, por defecto es un string vacío, es el valor que se coloca en la propiedad **id=""**
+
+El **quinto parámetro** es un string opcional, que debe contener todas las clases extras que le queramos aplicar al elemento.
+
+```php
+# Desde el controlador
+Helper::load('bootstrap');
+
+# Desde la vista
+<?= Bootstrap::alert('Alerta de <b>peligro</b>','warning',false,'id_alerta','clases extras') ?>
+```
+
+#### pager()
+
+#### table()
 
 ### Cómo añadir una función a un helper
 
