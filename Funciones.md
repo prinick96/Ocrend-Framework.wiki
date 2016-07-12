@@ -69,10 +69,10 @@ O a otro sitio externo.
 Func::redir('http://www.ocrend.com');
 ```
 
-### AllFull()
+### all_full()
 La función analiza que todos los datos de un arreglo estén totalmente llenos, como generalmente se recibe información de un formulario por **$_POST** o **$_GET**, éstos son arreglos, si en algún punto queremos que todos los datos recibidos de un formulario $_POST por ejemplo, estén llenos, llamamos a la función y esta nos dirá si están o no todos llenos.
 ```php
-if(Func::AllFull($_POST)){
+if(Func::all_full($_POST)){
  #... Todos los campos están llenos
 } else {
  #... Al menos uno no está lleno
