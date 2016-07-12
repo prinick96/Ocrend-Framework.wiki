@@ -55,13 +55,7 @@ __./core/config.php__
   #Establecer en FALSE una vez esté todo el producción, en desarrollo es recomendando mantener en TRUE
   define('DEBUG', true);
 ```
-__./core/models/Func.php__
-```php
-  #En caso de obtener error de send_mail con PHPMailer, comentar esta línea:
-  $mail->isSMTP();
-  #Descomentar (no disponible su funcionamiento en localhost sin configuración previa):
-  $mail->isSendMail();
-```
+
 __./core/kernel/Firewall.php__
 ```php
   #Línea 14
@@ -130,11 +124,11 @@ Ir a la consola, sea en Windows, Linux o Mac y escribir:
 ```
   ~$ cd /ruta/en/donde/esta/el/framework/
 ```
-A continuación escribir el comando para generar un módulo completo (Modelo,Vista y Controlador):
+A continuación escribir el comando para generar un módulo completo (Modelo, Vista, Controlador y Petición GET API REST):
 ```
-  ~$ python gen.py mvc Ejemplo
+  ~$ python gen.py mvca:get Ejemplo
 ```
-Debería de aparecer en consola, tres mensajes que indican la creación de tres archivos, entonces ya podríamos entrar a http://url.com/ejemplo/
+Debería de aparecer en consola, tres mensajes que indican la creación de tres archivos, entonces ya podríamos entrar a http://url.com/ejemplo/ e interactuar con el formulario ajax que se nos ha generado.
 
 Para __más información acerca de los comandos__ escribir:
 ```
@@ -144,6 +138,6 @@ Para __más información acerca de los comandos__ escribir:
 ## Documentación
 
 [Github Wiki](https://github.com/prinick96/Ocrend-Framework/wiki)
-
+[Web Oficial](http://framework.ocrend.com)
 
 [Capítulo Anterior](https://github.com/prinick96/Ocrend-Framework/wiki) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Controladores)
