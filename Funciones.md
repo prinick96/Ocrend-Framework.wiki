@@ -61,7 +61,7 @@ Redirecciona a otra página, recibe como parámetro el sitio a donde se va a dir
 
 ```php
 # Alerta: ¡Cuidado se coloca un echo antes de usar esta función!
-Func::redir('error/');
+Func::redir(URL . 'error/');
 ```
 
 O a otro sitio externo.
