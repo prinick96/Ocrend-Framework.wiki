@@ -480,6 +480,37 @@ Retorna un string HTML con la forma:
 </html>
 ```
 
+### Bootstrap
+
+Helper con funciones auxiliares para la vista, provee funciones estáticas que escriben [Bootstrap](http://getbootstrap.com) por nosotros.
+
+#### dropdown()
+
+Crea un Dropdown de Boostrap, recibe cuatro parámetros y dos de ellos son opcionales.
+
+
+El **primer parámetro** es el texto que se colocará como nombre del Dropdown.
+
+El **segundo parámetro** es un arreglo asociativo con todos los enlaces que contendrá el Dropdown, donde cada índice asociativo es nombre del enlace y cada valor es la URL a la que direcciona.
+```php
+$arreglo_de_ejemplo = array(
+ 'Enlace 1' => '#',
+ 'Enlace 2' => 'users/',
+ 'Enlace 3' => 'http://ocrend.com'
+);
+```
+
+El **tercer parámetro** es un valor booleano para establecer si se desea que el dropdown se despliegue hacia arriba, por defecto es **false** y se despliega hacia abajo, al establecer **true** se desplegará hacia arriba.
+
+El **cuatro parámetro** es un string que debe contener todas las clases extras que le queramos aplicar al elemento.
+
+```php
+# Desde el controlador
+Helper::load('bootstrap');
+# Desde la vista
+<?= Bootstrap::dropdown('Mi Drop', array('url 1' => '#'), true, 'clase css extra') ?>
+```
+
 ### Cómo añadir una función a un helper
 
 Simplemente vamos al Helper, que están todos ubicados en **./core/kernel/helpers/** abrimos el archivo y creamos la función:
