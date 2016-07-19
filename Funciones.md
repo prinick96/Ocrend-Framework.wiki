@@ -80,6 +80,23 @@ if(Func::all_full($_POST)){
 ```
 El método devuelve **true** cuando todos están llenos, **false** cuando al menos uno está vacío.
 
+### emp()
+Es un alias de Empty() y más completo, ya que por ejemplo en empty, al recibir un caracter en blanco este no cuenta como "vacío", sin embargo con emp() sí.
+
+Devuelve **true** cuando realmente el contenido de una variable está vacío y **false** cuando no.
+```php
+Func::emp(' '); # Devuelve true
+Empty(' '); # Devuelve false
+```
+
+### e()
+Alias de Empty(), pero soporta más de un parámetro. Recibe **infinitos posibles parámetros**, cuando al menos uno está vacío devuelve **true**, y devolverá **false** cuando todos estén llenos. Internamente usa **Func::emp()** por lo que es igual de sensible para cada uno de los parámetros que pasen por el.
+```php
+Func::e('algo','mas','aqui'); # Devuelve false
+Func::e('algo',' ','aqui'); # Devuelve true
+Func::e('algo','','aqui'); # Devuelve true
+```
+
 ### get_gravatar()
 
 Obtiene el gravatar de un determinado email.
