@@ -152,7 +152,7 @@ en "json", tenemos un string con formato json, y con jQuery.parseJSON() estamos 
 
 ### Pasar parámetros por la URL
 Ya sabemos que por POST o GET, en los ficheros get.php y post.php debemos si o si generar una petición ajax para poder acceder a ellos, a menos que quitemos los correspondientes IF que lo impiden. Por ello, usemos **map.php**
-```
+```php
 # Primero definimos la ruta, /hola/VARIABLE, las variables irán entre {} 
 $app->map(['GET', 'POST'], '/hola/{name}',function($request, $response){
   
