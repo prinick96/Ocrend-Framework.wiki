@@ -30,7 +30,6 @@ Para colocar el framework en producción se requiere un VPS, Dedicado o Hosting 
 
 * PHP 7
 * APACHE 2
-* MySQL 5
 * Python para utilizar el generador de código (no necesario para el funcionamiento del framework)
 
 [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Instalaci%C3%B3n)
