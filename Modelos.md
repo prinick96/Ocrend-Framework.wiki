@@ -214,7 +214,7 @@ $u = array(
   'user' => $_POST['user'],
   'email' => $_POST['email']
  );
-$this->db->update('users',$u,"id='$this->id_user'");
+$this->db->update('users',$u,"id='$this->id_user'",'LIMIT 1');
 ```
 El intérprete que debemos tener al momento de construir el arreglo, es exactamente el mismo que insert(), los índices del arreglo son los nombres de los campos a modificar y tampoco debemos preocuparnos por filtrar manualmente los valores.
 
@@ -224,7 +224,7 @@ El **segundo parámetro** es el arreglo con los campos => valores a actualizar
 
 El **tercer parámetro** es la condición que indica quienes se van a actualizar, es obligatorio para evitar posibles accidentes de actualización de datos no deseada por algún descuido, si se desea poner una condición para que se actualice absolutamente todo sin restricción, se debería pasar '1=1', o alguna condición que sea siempre verdadera.
 
-El **cuarto parámetro** es opcional, por defecto es un LIMIT 1, así que si no pasamos nada, por defecto los cambios solo van a surgir efectos en un único campo, si queremos que sean dos, pues pasamos LIMIT 2,si no queremos limitar, pasamos un string vacío ''
+El **cuarto parámetro** es opcional, por defecto es un string vacío, generalmente es utilizado como un "LIMIT", pero se le puede dar usos extras para personalizar la query final.
 
 ##### $this->db->delete()
 Este método elimina un campo de una tabla en la base de datos, trabaja con tres parámetros y uno de ellos es opcional. 
