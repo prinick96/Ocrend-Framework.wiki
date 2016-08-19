@@ -101,6 +101,10 @@ Así, podemos movernos entre las sub páginas de la siguiente manera, asumiendo 
  /usuarios #al no estar definido 'method', se va al default
 ```
 
+#### $this->session
+
+Contiene una instancia del modelo [Sessions](https://github.com/prinick96/Ocrend-Framework/wiki/Sesiones).
+
 ### Creando un Controlador
 Sabiendo lo que nos ofrece la clase Controllers, crearemos nuestro primer controlador básico.
 
