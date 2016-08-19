@@ -49,6 +49,18 @@ __./core/config.php__
   */
   define('__ROOT__', '/Ocrend-Framework/');
 
+ # Control de sesiones
+ define('DB_SESSION', true); # Uso de sesiones con la base de datos
+ define('SESSION_TIME', 18000); # Tiempo de vida para las sesiones 5 horas = 18000 segundos.
+ define('SESS_APP_ID', 'app_id'); # Nombre de la variable de sesión que contendrá el ID del usuario activo
+ session_start([
+   'use_strict_mode' => true,
+   'use_cookies' => true,
+   'cookie_lifetime' => SESSION_TIME,
+   'cookie_httponly' => true, # Evita el acceso a la cookie mediante lenguajes de script (cómo javascript)
+   'hash_function' => 5 # sha256, para obtener una lista completa print_r(hash_algos());
+ ]);
+
   #Activación del firewall que ofrece protección contra múltiples ataques comunes
   define('FIREWALL', true);
 
@@ -64,7 +76,7 @@ __./core/kernel/Firewall.php__
     'PUSH_MAIL' => false, //En caso de ataque, aquí se activa el envío de un email de alerta al correo en WEBMASTER_EMAIL
 ```
 
-Adicionalmente **db.sql** contiene una tabla llamada users, la cual contiene un usuario de ejemplo, debemos subirla a nuestra base de datos para poder utilizar el login/lostpass/registro que viene previamente programado.
+Adicionalmente **ocrend.sql** contiene una tabla llamada users, la cual contiene un usuario de ejemplo, debemos subirla a nuestra base de datos para poder utilizar el login/lostpass/registro que viene previamente programado.
 
 
 **usuario:** test
