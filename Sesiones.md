@@ -33,4 +33,4 @@ Analiza la vida de una sesión, si en el proceso se encuentra con que ya ha cadu
 * Recibe un único parámetro, y es un boolean para forzar cualquier posible sesión existente así haya o no caducado, siempre y cuando ésta exista (que exista $_SESSION[SESS_APP_ID])
 * No retorna nada, simplemente aniquila $_SESSION[SESS_APP_ID] en caso de que haya caducado la sesión en la base de datos  si ésta existe.
 
-[Capítulo Anterior](hhttps://github.com/prinick96/Ocrend-Framework/wiki/Modelos/) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Funciones)
+[Capítulo Anterior](https://github.com/prinick96/Ocrend-Framework/wiki/Modelos/) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Funciones)
