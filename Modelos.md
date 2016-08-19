@@ -316,4 +316,4 @@ python gen.py ma:post MiModelo
 
 Siendo **get** o **post** el método de comunicación por ajax que deseamos utilizar, esto se explica más detalladamente en el uso de la api rest.
 
-[Capítulo Anterior](https://github.com/prinick96/Ocrend-Framework/wiki/Helpers) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Funciones)
+[Capítulo Anterior](https://github.com/prinick96/Ocrend-Framework/wiki/Helpers) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Sesiones/)
