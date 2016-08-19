@@ -109,4 +109,4 @@ Recibe como **segundo parámetro** el tamaño final de la imagen en pixels, sól
 echo '<img src="', Func::get_gravatar('princk093@gmail.com',32) , '" />';
 ```
 
-[Capítulo Anterior](hhttps://github.com/prinick96/Ocrend-Framework/wiki/Sesiones/) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Firewall)
+[Capítulo Anterior](https://github.com/prinick96/Ocrend-Framework/wiki/Sesiones/) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Firewall)
