@@ -12,7 +12,7 @@
  * [Bootstrap](https://github.com/prinick96/Ocrend-Framework/wiki/Helpers#bootstrap)
  * [PayPal](https://github.com/prinick96/Ocrend-Framework/wiki/Helpers#paypal)
 6. [Modelos](https://github.com/prinick96/Ocrend-Framework/wiki/Modelos)
-7 . [Sesiones](https://github.com/prinick96/Ocrend-Framework/wiki/Sesiones)
+7. [Sesiones](https://github.com/prinick96/Ocrend-Framework/wiki/Sesiones)
 8. [Funciones](https://github.com/prinick96/Ocrend-Framework/wiki/Funciones)
 9. [Firewall](https://github.com/prinick96/Ocrend-Framework/wiki/Firewall)
 10. [Debug](https://github.com/prinick96/Ocrend-Framework/wiki/Debug)
