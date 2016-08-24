@@ -4,7 +4,7 @@ Los **Helpers** son bibliotecas de funciones clasificadas por categorías, ésta
 
 En la versión **1.0** se ha introducido unos pocos helpers, con el tiempo y apoyo de la comunidad se podrá agregar más Helpers, **para contribuir con un Helper o más funciones para uno ya existente**, puedes dejarlo en comentarios de un commit en github o enviarlos al correo <prinick@ocrend.com> y será colocado en las próximas versiones del Framework con sus respectivos créditos.
 
-**Arrays**, **Bootstrap**, **Emails**, **Files** y **Strings**, estos se ubican en **./core/kernel/helpers/**
+**Arrays**, **Bootstrap**, **Emails**, **Files**, **Strings** y **Paypal**, estos se ubican en **./core/kernel/helpers/**
 
 ### Cómo cargar un helper para usarlo
 
