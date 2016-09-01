@@ -452,6 +452,42 @@ $html = Strings::bbcode('[b]hola[/b]');
 $html === '<b>hola</b>'
 ```
 
+#### begin_with() 
+
+Dice si un string comienza con un caracter especificado.
+```php
+$result = Strings::begin_with('A','Algo');
+# Entonces
+$result === true
+```
+
+#### end_with() 
+
+Dice si un string termina con un caracter especificado.
+```php
+$result = Strings::end_with('o','Algo');
+# Entonces
+$result === true
+```
+
+#### contain() 
+ 
+Ver si un string está contenido en otro.
+```php
+$result = Strings::contain('mundo','Hola mundo');
+# Entonces
+$result === true
+```
+
+#### contain() 
+ 
+Devuelve la cantidad de palabras en un string.
+```php
+$result = Strings::count_words('Hola mundo');
+# Entonces
+$result === 2
+```
+
 ### Emails
 
 Helper con funciones auxiliares para tratamiento de cadenas emails.
