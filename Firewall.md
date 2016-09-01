@@ -31,8 +31,8 @@ const FCONF = array(
     'PUSH_MAIL' => false, # Si se coloca como TRUE, cada alerta mandará un email a test@ocrend.com
     'LOG_FILE' => '__logs__', # Nombre del archivo que se genera para los logs
     'PROTECTION_UNSET_GLOBALS' => true, 
-    'PROTECTION_RANGE_IP_DENY' => true, 
-    'PROTECTION_RANGE_IP_SPAM' => true,
+    'PROTECTION_RANGE_IP_DENY' => false, 
+    'PROTECTION_RANGE_IP_SPAM' => false,
     'PROTECTION_URL' => true,
     'PROTECTION_REQUEST_SERVER' => true,
     'PROTECTION_BOTS' => true,
@@ -60,7 +60,8 @@ const FCONF = array(
     'PROTECTION_ROUTER_STRICT' => false
    );
 ```
-**Si se detecta un ataque y se configura el envío de un email, se utiliza la función mail() de PHP, por lo que si esto sucede desde un servidor que no tenga configurada la salida de emails no se enviará nunca**
+
+**El Firewall por defecto viene con PROTECTION_RANGE_IP_DENY & PROTECTION_RANGE_IP_SPAM desactivados:** Al activar alguno, si se detecta un ataque y se configura el envío de un email, se utiliza la función mail() de PHP, por lo que si esto sucede desde un servidor que no tenga configurada la salida de emails no se enviará nunca**
 
 Adicionalmente, abajo de este arreglo se encuentra otro de **mucha importancia**, es la lista de **IP's restringidas**
 ```php
