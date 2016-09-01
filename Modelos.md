@@ -251,6 +251,10 @@ Filtra de forma inteligente, un valor, si es un entero devuelve un **integer**, 
 ```php
 $this->db->scape($variable_a_filtrar);
 ``` 
+Devuelve una matriz con arreglos explícitamente asociativo que tienen toda la información traide desde la base de datos con una sentencia SELECT.
+```php
+$this->db->fetch_array($this->db->query("SELECT * FROM users;"));
+``` 
 
 Los métodos close() y Start() se utilizan en la clase Models, close() cierra la conexión y se llama en el destructor de la clase Models, por eso al crear un modelo se debe invocar el destructor de la clase padre (Models), igualmente para el constructor que utiliza Start() para iniciar la conexión.
 
