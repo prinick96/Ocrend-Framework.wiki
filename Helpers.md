@@ -255,6 +255,50 @@ echo 'Algo pasó';
 }
 ```
 
+#### images_in_dir()
+
+Devuelve la cantidad de imágenes en un directorio (jpg,gif,png,jpeg)
+
+
+Recibe como único parámetro el directorio a evaluar.
+```php
+Files::images_in_dir('views/app/images/');
+```
+
+#### move_from_dir()
+
+Mueve todos los archivos de un directorio a otro.
+
+
+Recibe como **primer parámetro** la ruta desde donde se moverán los archivos.
+
+Recibe como **segundo parámetro** la ruta hacia donde se moverán los archivo.
+
+Recibe como **tercer parámetro** un boolean que por defecto es **false**, y al declararse **true** sólamente pasará imágenes.
+
+Recibe como **cuarto parámetro** un boolean que por defecto es **false**, y al declararse **true** borrará todos los archivos del directorio viejo.
+
+```php
+Files::move_from_dir('views/app/old','views/app/new',false,true);
+```
+
+#### upload_file()
+
+Carga un fichero desde una ruta temporal (con $_FILES)
+
+
+Recibe como **primer parámetro** el nombre que se le quiere dar al archivo (Ej: $_FILES['nombre']['name'] ó imagen.jpg)
+
+Recibe como **segundo parámetro** Directorio temporal ($_FILES['nombre']['tmp_name'])
+
+Recibe como **tercer parámetro** Directorio a subir
+
+Recibe como **cuarto parámetro** Si se pasa TRUE, sobrescribe archivos con el mismo nombre, si no, copia el archivo de conflicto con un nombre aleatorio para no sobrescribir nada.
+
+```php
+Files::upload_file($_FILES['nombre']['name'],$_FILES['nombre']['tmp_name'],'views/app/files',true);
+```
+
 ### Strings
 
 Helper con funciones auxiliares para tratamiento de cadenas de texto.
