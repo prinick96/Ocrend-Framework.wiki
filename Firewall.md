@@ -61,7 +61,7 @@ const FCONF = array(
    );
 ```
 
-**El Firewall por defecto viene con PROTECTION_RANGE_IP_DENY & PROTECTION_RANGE_IP_SPAM desactivados:** Al activar alguno, si se detecta un ataque y se configura el envío de un email, se utiliza la función mail() de PHP, por lo que si esto sucede desde un servidor que no tenga configurada la salida de emails no se enviará nunca**
+**El Firewall por defecto viene con PROTECTION_RANGE_IP_DENY & PROTECTION_RANGE_IP_SPAM desactivados:** Al activar alguno, si se detecta un ataque y se configura el envío de un email, se utiliza la función mail() de PHP, por lo que si esto sucede desde un servidor que no tenga configurada la salida de emails no se enviará nunca.
 
 Adicionalmente, abajo de este arreglo se encuentra otro de **mucha importancia**, es la lista de **IP's restringidas**
 ```php
