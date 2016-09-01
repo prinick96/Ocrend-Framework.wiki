@@ -479,7 +479,7 @@ $result = Strings::contain('mundo','Hola mundo');
 $result === true
 ```
 
-#### contain() 
+#### count_words() 
  
 Devuelve la cantidad de palabras en un string.
 ```php
@@ -671,7 +671,7 @@ Helper::load('bootstrap');
 
 #### basic_select()
 
-Renderiza un input básico
+Renderiza un select básico
 
 
 El **primer parámetro** es el nombre del select que se colocará en la propiedad **name=""** y también en **id="id_"**
@@ -795,6 +795,30 @@ Helper::load('bootstrap');
 
 # Desde la vista
 <?= Bootstrap::alert('Alerta de <b>peligro</b>','warning',false,'id_alerta','clases extras') ?>
+```
+
+#### paises()
+
+Despliega un select de bootstrap con los países
+
+
+El **primer parámetro** es el nombre del select que se colocará en la propiedad **name=""** y también en **id="id_"**
+
+El **segundo parámetro** es un booleano opcional, por defecto es **false**, al establecer **true** y se definirá el select  como **múltiple**
+
+El **tercer parámetro** es opcional, y su función es tener todos los valores que deben aparecer seleccionados por defecto en el select, esto tiene dos posibles soluciones, si nuestro select no es múltiple, basta con pasar un **string** que tenga el nombre del value="" seleccionado. En caso de ser un select que sí es múltiple, hay que pasar un **array** con todos los value="" seleccionados.
+
+El **cuarto parámetro** es un string opcional, que debe contener todas las clases extras que le queramos aplicar al elemento.
+
+```php
+# Desde el controlador
+Helper::load('bootstrap');
+
+# Desde la vista select normal
+<?= Bootstrap::paises('ejemplo', false, '0', 'clases extras') ?>
+
+# Desde la vista select múltiple
+<?= Bootstrap::paises('ejemplo_multi', true, ['Venezuela','Afghanistan'] , 'clases extras') ?>
 ```
 
 #### pager()
