@@ -109,4 +109,16 @@ Recibe como **segundo parámetro** el tamaño final de la imagen en pixels, sól
 echo '<img src="', Func::get_gravatar('princk093@gmail.com',32) , '" />';
 ```
 
+### fecha()
+
+Es un alias de **date() y funciona exactamente igual**, sólo que nos devuelve todas las fechas en español.
+
+
+Recibe como **primer parámetro** el formato de la fecha [Ver Formatos](http://php.net/manual/es/function.date.php)
+
+Recibe como **segundo parámetro** el tiempo para esa fecha, si se coloca 0 o ningún parámetro, por defecto será **time()**
+```php
+Func::fecha('l d/F/Y');
+```
+
 [Capítulo Anterior](https://github.com/prinick96/Ocrend-Framework/wiki/Sesiones/) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Firewall)
