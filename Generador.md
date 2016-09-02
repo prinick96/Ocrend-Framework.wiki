@@ -131,7 +131,7 @@ $('#{{view}}').click(function(){
 
   $.ajax({
     type : "{{method}}",
-    url : "api/{{view}}",
+    url : "api/{{api_rest}}",
     data : $('#{{view}}_form').serialize(),
     success : function(json) {
       var obj = jQuery.parseJSON(json);
@@ -158,6 +158,8 @@ $('#{{view}}').click(function(){
 Donde **{{view}}** es el nombre de la vista asociada, que tiene el mismo nombre asociado al modelo.
 
 **{{method}}** será get o post según sea el método elegido en el comando para al crear el modelo.
+
+**{{api_rest}}** será la ruta en la API rest en donde apuntará ajax.
 
 ### Cómo crear una vista
 
@@ -245,6 +247,16 @@ El contenido de esta plantilla es modificable en el archivo **./generator/va.g**
 
 
 Donde **{{action}}** es el nombre de la vista generada.
+
+### Cómo crear un módulo CRUD completo
+
+Con un simple comando, el generador puede crear un módulo CRUD entero, que incluya la base para creación / edición / eliminar / leer datos.
+
+Al aplicar el comando, vamos a encontrarnos con que la edición y creación se hace vía API REST, mientras que la eliminación se hace por la URL. No tendríamos que tocar prácticamente nada en el controlador, sólo en la vista para añadir / quitar campos y en los modelos para trabajar la lógica, aunque ya los métodos estarán definidos. 
+```
+python gen.py crud Modulo
+```
+Para editar cualquier aspecto de las plantillas en el generador para el crud, dichas plantillas está en **./generator/crud/**
 
 ### Obtener más ayuda
 ```
