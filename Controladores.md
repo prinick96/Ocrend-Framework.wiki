@@ -30,10 +30,26 @@ La clase Controllers está ubicada en el kernel del framework, es decir **./core
 A continuación se explica en detalle cada propiedad de la clase Controllers
 
 #### $this->template
-La propiedad template, es el encargado de dar acceso, configurar e invocar las vistas en todos los controladores  de la aplicación. Es una instancia de el motor de templates **Plates PHP**.
+La propiedad template, es el encargado de dar acceso, configurar e invocar las vistas en todos los controladores  de la aplicación. Puede ser una instancia de el motor de templates **Plates PHP* ó de **TWIG**, esto dependerá de la configuración que tengamos en **config.php** en la constante **USE_TWIG_TEMPLATE_ENGINE**. Cuando esta constante sea **true**, esta propiedad será una instancia de Twig, cuando sea **false** será de Plates.
 ```php
-#'templates' es el directorio por defecto en el que se tendrán las vistas de todo el sistema
-$this->template = new League\Plates\Engine('templates','phtml');
+  #'templates/twig/' es el directorio por defecto en el que se tendrán las vistas de todo el sistema
+  if(USE_TWIG_TEMPLATE_ENGINE) {
+      $this->template = new Twig_Environment(new Twig_Loader_Filesystem('./templates/twig/'), array(
+          # ruta donde se guardan los archivos compilados
+          'cache' => './templates/twig/.cache/',
+           # false para caché estricto, cero actualizaciones, recomendado para páginas 100% estáticas
+          'auto_reload' => true,
+          # en true, las plantillas generadas tienen un método __toString() para mostrar los nodos generados
+          'debug' => DEBUG
+      ));
+      #....... code
+    }
+
+    else {
+      #'templates/plates/' es el directorio por defecto en el que se tendrán las vistas de todo el sistema
+      $this->template = new League\Plates\Engine('templates/plates','phtml');
+      #....... code
+    }
 ```
 
 #### $this->route
@@ -121,9 +137,12 @@ class micontroladorController extends Controllers {
 ```
 **micontrolador**Controller, lo marcado en negrillas sería el nombre que deberíamos pasar por la URL para acceder a éste, por ejemplo al entrar en http://url.com/micontrolador/ accederíamos a nuestro primer controlador. Sin embargo, nos toparíamos seguramente con un error en pantalla arrojado por Twig, indicando que no consigue la vista que queremos compilar.
 
-¡Entonces hay que crear una vista!, las vistas se crean en **./templates/**, así que crearemos la carpeta **micontrolador/** dentro de **./templates/**, y dentro de **./templates/micontrolador/** debemos crear el archivo de la vista **micontrolador.twig**, ahora colocamos el texto que queramos en el, por ejemplo:
-```phtml
- Hola este es mi controlador y la fecha de hoy es <?= date('d/m-Y',time()) ?>
+¡Entonces hay que crear una vista!, las vistas se crean en **./templates/twig/** o **./templates/plates/**, depende del motor de plantilla que usemos, así que crearemos la carpeta **micontrolador/** dentro de **./templates/twig/** o **./templates/plates/**, y dentro de **./templates/twig/micontrolador/** ó **./templates/plates/micontrolador/ debemos crear el archivo de la vista **micontrolador.twig** ó en caso de plates, **micontrolador.phtml**, ahora colocamos el texto que queramos en el, por ejemplo:
+```php
+ # Si es una plantilla de plates:
+ Hola este es mi vista en el controlador y la fecha de hoy es <?= Func::fecha('l d-F-Y') ?>
+ # Si es una plantilla de twig 
+ Hola este es mi vista en el controlador y la fecha de hoy es {{ fecha('l d-F-Y')}}
 ```
 
 Y ya tendríamos listo nuestro primer controlador más básico.
@@ -153,16 +172,14 @@ http://url.com/lostpass/cambiar/1466721099
 Si no se accede con esa estructura, nos redireccionará al index esté o no la sesión iniciada.
 
 ### Utilizando el generador de código PHP
-El generador de código PHP del framework, es un sencillo script escrito en Python que se encarga de generar archivos base por nosotros. Vamos a crear un controlador con una vista utilizando el generador.
+El generador de código PHP del framework, es un sencillo script escrito en PHP para consola que se encarga de generar archivos base por nosotros. Vamos a crear un controlador con una vista utilizando el generador.
 
-**Se requiere python instalado para que funcione**
-
-Asumiendo que se tiene instalado, vamos a nuestra consola sea Windows/Mac/Linux:
+Vamos a nuestra consola sea Windows/Mac/Linux:
 ```
 cd /directorio/en/donde/esta/nuestro/framework/
-python gen.py cv Hola
+php gen.php cv Hola
 ```
 
-Luego de esto ya estaría creado y perfectamente configurado un controlador y una vista para ese controlador, así que si accedemos a http://url.com/hola/ veremos el controlador perfectamente creado, podemos revisar en **./core/controllers/** y veremos un archivo llamado holaController.php con el contenido programado, igual pasará con la vista que fue generada en **./templates/hola/hola.phtml**
+Luego de esto ya estaría creado y perfectamente configurado un controlador y una vista (la cual se creará como .twig o .phtml dependiendo de como está configurado el framework) para ese controlador, así que si accedemos a http://url.com/hola/ veremos el controlador perfectamente creado, podemos revisar en **./core/controllers/** y veremos un archivo llamado holaController.php con el contenido programado, igual pasará con la vista que fue generada en **./templates/twig/hola/hola.twig** ó **./templates/plates/hola/hola.pthml**
 
 [Capítulo Anterior](https://github.com/prinick96/Ocrend-Framework/wiki/Instalaci%C3%B3n) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Rutas)
