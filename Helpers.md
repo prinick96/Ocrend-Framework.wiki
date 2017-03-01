@@ -31,9 +31,23 @@ Helper::load('files');
 Se puede apreciar que, para cargar el Helper solo hay que escribir en minúsculas preferiblemente, el nombre del archivo del helper ubicado en **./core/kernel/helpers/** que posee el mismo nombre que la clase misma.
 
 
-Los helpers se pueden usar en cualquier punto del programa.
+Los helpers se pueden usar en cualquier punto del programa con esa simple llamada **sólamente si estamos usando PlatesPHP como motor de plantillas**, en caso de que estemos usando **Twig** la llamada de arriba solo nos da disponibilidad de uso en el controlador. 
 
+### Usar un Helper en la vista cuando se usa TWIG
 
+Para poder utilizar en la vista un helper, al momento de hacer su carga, debemos pasar como segundo parámetro al método load, la propiedad template del controlador actual.
+```php
+# Cargamos por ejemplo, el helper Strings
+Helper::load('strings',$this->template);
+```
+
+Haciendo esto, por ejemplo para llamar a un método del helper, debemos simplemente escribir.
+```php
+{{ hash('abc123') }}
+```
+En la plantilla .twig y estaría listo. 
+**Esto sólamente aplica para los helpers Arrays, Bootstrap, Files y Strings** ya que si abrimos cada uno de estos helpers, podemos ver que heredan de **Twig_Extension** y al final en el método **getFunctions()** están las funciones que podemos usar desde twig y como llamarlas.
+ 
 Pasemos a documentar los helpers existentes hasta ahora.
 
 ### Arrays
@@ -846,7 +860,7 @@ array(
 
 ##### Ejemplo de uso de un paginador
 
-Vamos a crear un paginador en la vista **home**, por tanto el controlador mencionado abajo será **./core/controllers/homeController.php** y la vista sería **./templates/home/home.phtml**
+Vamos a crear un paginador en la vista **home**, por tanto el controlador mencionado abajo será **./core/controllers/homeController.php** y la vista sería **./templates/twig/home/home.twig** ó **./templates/plates/home/home.phtml** en caso de usar PlatesPHP.
 
 ```php
 # En el controlador
@@ -871,8 +885,11 @@ $config = array(
   'd' => 4 # Cantidad de números máximos por la derecha
 );
 
-## Cargamos el helper de Bootstrap 
+## Cargamos el helper de Bootstrap (si estamos usando PlatesPHP)
 Helper::load('bootstrap');
+
+## Cargamos el helper Bootstrap para twig (si estamos usando Twig)
+Helper::load('bootstrap',$this->template);
 
 ## Pasamos todo a la vista
 echo $this->template->render('home/home', array(
@@ -882,11 +899,16 @@ echo $this->template->render('home/home', array(
   'config' => $config
 ));
 
+# En la vista home.twig (si usamos Twig), en algún punto
+<div class="container">
+	{{ pager(link,paginas_totales,pag,'',config) }}
+</div>
 
 # En la vista home.phtml, en algún punto:
 <div class="container">
   <?= Bootstrap::pager($link,$paginas_totales,$pag,'',$config) ?>
 </div>
+
 
 # Jugar con la URL, y pasar entre home/metodo/id/1 hasta home/metodo/id/10 por ejemplo
 ```
