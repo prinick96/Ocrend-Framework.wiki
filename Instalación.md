@@ -97,56 +97,42 @@ Crear __./core/controllers/holaController.php__
 
   }
 ```
-Crear __./templates/hola/hola.phtml__
+Crear __./templates/plates/hola/hola.phtml__
 ```phtml
 <?= $this->insert('overall/header') ?>
-<body class="framework">
-
-  <div class="logo">
-    <h3><?= strtoupper(APP) ?></h3>
-  </div>
-
-  <div class="content">
-    <div class="ocrend-welcome">
-      <span class="ocrend-welcome">¡Hola!</span>
-      <span class="ocrend-welcome-subtitle">mundo.</span>
+  <body>
+    <div class="container">
+      <div class="presentacion center">
+        <div class="row">
+          <div class="col-xs-12">
+            <h1>HOLA MUNDOOOO!</h1>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="form-actions">
-      <p>¡Hola mundo!</p>
-    </div>
-
     <?= $this->insert('overall/footer') ?>
-
-  </div>
-</body>
+  </body>
 </html>
 ```
 Acceder a http://url.com/hola/
 
 ## Generador de código PHP
 
-__Requiere Python instalado para funcionar__
-
-El generador de código PHP, es muy sencillo y está escrito en Python, se encuentra en __./gen.py__ y es de libre edición como todo el framework, la idea de este generador es tener una pequeña herramienta para agilizar el proceso de escribir muchas veces el mismo molde al momento de crear Modelos, Vistas o Controladores para empezar a programar.
+El generador de código PHP, es muy sencillo y está escrito en PHP, se encuentra en __./gen.php__ y es de libre edición como todo el framework, la idea de este generador es tener una pequeña herramienta para agilizar el proceso de escribir muchas veces el mismo molde al momento de crear Modelos, Vistas o Controladores, tablas en la base de datos o cruds enteros para empezar a programar.
 
 Ir a la consola, sea en Windows, Linux o Mac y escribir:
 ```
   ~$ cd /ruta/en/donde/esta/el/framework/
 ```
-A continuación escribir el comando para generar un módulo completo (Modelo, Vista, Controlador y Petición GET API REST):
+A continuación escribir el comando para generar un módulo completo (Modelo,Vista y Controlador):
 ```
-  ~$ python gen.py mvca:get Ejemplo
+  ~$ php gen.php mvc Ejemplo
 ```
-Debería de aparecer en consola, tres mensajes que indican la creación de tres archivos, entonces ya podríamos entrar a http://url.com/ejemplo/ e interactuar con el formulario ajax que se nos ha generado.
+Debería de aparecer en consola, tres mensajes que indican la creación de tres archivos, entonces ya podríamos entrar a http://url.com/ejemplo/
 
 Para __más información acerca de los comandos__ escribir:
 ```
-  ~$ python gen.py -ayuda
+  ~$ php gen.php -ayuda
 ```
-
-## Documentación
-
-[Github Wiki](https://github.com/prinick96/Ocrend-Framework/wiki)
-[Web Oficial](http://framework.ocrend.com)
 
 [Capítulo Anterior](https://github.com/prinick96/Ocrend-Framework/wiki) - [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Controladores)
