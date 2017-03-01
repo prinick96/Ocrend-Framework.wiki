@@ -5,7 +5,7 @@ Es un framework sencillo escrito en **PHP 7** que utiliza la arquitectura **MVC*
 
 ### ¿Por qué utilizarlo?
 
-* No requiere manejo de una shell (aunque existe la posibilidad con un pequeño programa escrito en python)
+* No requiere manejo de una shell (aunque existe la posibilidad con un pequeño programa escrito en php por consola)
 * Es pequeño y de muy fácil aprendizaje
 * Es eficiente y seguro
 * Fomenta la creación de código limpio, comentado, bien estructurado y eficiente
@@ -30,6 +30,5 @@ Para colocar el framework en producción se requiere un VPS, Dedicado o Hosting 
 
 * PHP 7
 * APACHE 2
-* Python para utilizar el generador de código (no necesario para el funcionamiento del framework)
 
 [Siguiente Capítulo](https://github.com/prinick96/Ocrend-Framework/wiki/Instalaci%C3%B3n)
